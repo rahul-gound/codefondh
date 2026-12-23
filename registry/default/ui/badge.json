@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "Compact status and metadata label with opt-in pulse and shimmer.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "category": "Feedback",
+    "supports3D": false,
+    "supportedAnimations": [
+      "none",
+      "shimmer"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/react/src/components/Badge.tsx",
+      "target": "components/ui/badge.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport type { ShapePreset } from '@codefondh/tokens';\nimport { cn, resolveRadius, sanitizeColor } from '../utilities/cn';\nimport { resolveIcon, type IconName } from '../utilities/icons';\nimport { useReducedMotion } from '../hooks/useReducedMotion';\n\nexport const badgeVariants = cva(\n  'relative inline-flex items-center gap-1.5 overflow-hidden whitespace-nowrap font-medium transition-colors',\n  {\n    variants: {\n      variant: {\n        filled: 'bg-[var(--cf-primary)] text-[var(--cf-primary-fg)] border border-transparent',\n        soft: 'bg-[var(--cf-accent-soft)] text-[var(--cf-accent)] border border-transparent',\n        outlined: 'bg-transparent text-[var(--cf-fg)] border border-[var(--cf-border-strong)]',\n        pill: 'bg-[var(--cf-secondary)] text-[var(--cf-secondary-fg)] border border-[var(--cf-border)]',\n        dot: 'bg-[var(--cf-surface)] text-[var(--cf-fg)] border border-[var(--cf-border)]',\n        gradient:\n          'text-white border border-white/15 bg-gradient-to-r from-[#2563EB] to-[#0EA5E9]',\n      },\n      size: {\n        sm: 'px-2 py-0.5 text-[11px]',\n        md: 'px-2.5 py-1 text-xs',\n        lg: 'px-3 py-1 text-[13px]',\n      },\n    },\n    defaultVariants: {\n      variant: 'soft',\n      size: 'md',\n    },\n  },\n);\n\nexport interface BadgeProps\n  extends React.HTMLAttributes<HTMLSpanElement>,\n    VariantProps<typeof badgeVariants> {\n  shape?: ShapePreset;\n  customRadius?: number;\n  icon?: IconName | React.ReactNode;\n  dotColor?: string;\n  background?: string;\n  foreground?: string;\n  pulse?: boolean;\n  shimmer?: boolean;\n}\n\nexport const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(\n  (\n    {\n      className,\n      variant = 'soft',\n      size = 'md',\n      shape = 'pill',\n      customRadius,\n      icon,\n      dotColor,\n      background,\n      foreground,\n      pulse = false,\n      shimmer = false,\n      children,\n      style,\n      ...props\n    },\n    ref,\n  ) => {\n    const reduced = useReducedMotion();\n    const IconComponent = typeof icon === 'string' ? resolveIcon(icon) : null;\n    const safeBg = sanitizeColor(background);\n    const safeFg = sanitizeColor(foreground);\n    const safeDot = sanitizeColor(dotColor) ?? 'var(--cf-success)';\n\n    return (\n      <span\n        ref={ref}\n        className={cn(badgeVariants({ variant, size }), className)}\n        style={{\n          borderRadius: resolveRadius(shape, customRadius),\n          ...(safeBg ? { backgroundColor: safeBg, backgroundImage: 'none' } : {}),\n          ...(safeFg ? { color: safeFg } : {}),\n          ...style,\n        }}\n        {...props}\n      >\n        {shimmer && !reduced && (\n          <span\n            aria-hidden=\"true\"\n            className=\"pointer-events-none absolute inset-0\"\n            style={{\n              background:\n                'linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.34) 50%, transparent 70%)',\n              animation: 'cf-shimmer 2.2s ease-in-out infinite',\n            }}\n          />\n        )}\n        {variant === 'dot' && (\n          <span className=\"relative flex h-2 w-2 shrink-0\" aria-hidden=\"true\">\n            {pulse && !reduced && (\n              <span\n                className=\"absolute inline-flex h-full w-full rounded-full opacity-70\"\n                style={{ backgroundColor: safeDot, animation: 'cf-pulse-soft 1.8s ease-in-out infinite' }}\n              />\n            )}\n            <span className=\"relative inline-flex h-2 w-2 rounded-full\" style={{ backgroundColor: safeDot }} />\n          </span>\n        )}\n        {IconComponent ? (\n          <IconComponent className=\"h-3 w-3 shrink-0\" aria-hidden=\"true\" />\n        ) : (\n          icon || null\n        )}\n        <span className=\"relative z-10\">{children}</span>\n      </span>\n    );\n  },\n);\n\nBadge.displayName = 'Badge';\n"
+    }
+  ]
+}

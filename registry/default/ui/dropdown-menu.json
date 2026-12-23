@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu",
+  "type": "registry:ui",
+  "title": "DropdownMenu",
+  "description": "Keyboard-navigable action menu with icons, separators, shortcuts, and submenus.",
+  "dependencies": [
+    "@radix-ui/react-dropdown-menu",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "category": "Overlay",
+    "supports3D": false,
+    "supportedAnimations": [
+      "fade",
+      "scale"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/react/src/components/DropdownMenu.tsx",
+      "target": "components/ui/dropdown-menu.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport * as DropdownPrimitive from '@radix-ui/react-dropdown-menu';\nimport { ChevronRight } from 'lucide-react';\nimport type { ShapePreset } from '@codefondh/tokens';\nimport { cn, resolveRadius } from '../utilities/cn';\nimport { resolveIcon, type IconName } from '../utilities/icons';\n\nexport interface DropdownMenuItemDef {\n  id: string;\n  label: string;\n  icon?: IconName;\n  shortcut?: string;\n  destructive?: boolean;\n  disabled?: boolean;\n  separatorBefore?: boolean;\n  onSelect?: () => void;\n  children?: DropdownMenuItemDef[];\n}\n\nexport interface DropdownMenuProps {\n  trigger: React.ReactNode;\n  items: DropdownMenuItemDef[];\n  align?: 'start' | 'center' | 'end';\n  width?: number;\n  itemGap?: number;\n  shape?: ShapePreset;\n  customRadius?: number;\n}\n\nconst renderItems = (items: DropdownMenuItemDef[]) =>\n  items.map((item) => {\n    const IconComp = item.icon ? resolveIcon(item.icon) : null;\n\n    if (item.children && item.children.length > 0) {\n      return (\n        <React.Fragment key={item.id}>\n          {item.separatorBefore && (\n            <DropdownPrimitive.Separator className=\"my-1 h-px bg-[var(--cf-border)]\" />\n          )}\n          <DropdownPrimitive.Sub>\n            <DropdownPrimitive.SubTrigger className=\"flex cursor-pointer select-none items-center justify-between gap-2 rounded-md px-2.5 py-2 text-sm text-[var(--cf-fg)] outline-none transition-colors focus:bg-[var(--cf-surface-muted)]\">\n              <span className=\"flex items-center gap-2\">\n                {IconComp && <IconComp className=\"h-4 w-4 text-[var(--cf-muted-fg)]\" aria-hidden=\"true\" />}\n                {item.label}\n              </span>\n              <ChevronRight className=\"h-3.5 w-3.5 text-[var(--cf-muted-fg)]\" aria-hidden=\"true\" />\n            </DropdownPrimitive.SubTrigger>\n            <DropdownPrimitive.Portal>\n              <DropdownPrimitive.SubContent\n                sideOffset={6}\n                className=\"z-50 min-w-[180px] rounded-xl border border-[var(--cf-border-strong)] bg-[var(--cf-popover)] p-1.5 text-[var(--cf-popover-fg)]\"\n                style={{ boxShadow: 'var(--cf-shadow-elevated)' }}\n              >\n                {renderItems(item.children)}\n              </DropdownPrimitive.SubContent>\n            </DropdownPrimitive.Portal>\n          </DropdownPrimitive.Sub>\n        </React.Fragment>\n      );\n    }\n\n    return (\n      <React.Fragment key={item.id}>\n        {item.separatorBefore && (\n          <DropdownPrimitive.Separator className=\"my-1 h-px bg-[var(--cf-border)]\" />\n        )}\n        <DropdownPrimitive.Item\n          disabled={item.disabled}\n          onSelect={item.onSelect}\n          className={cn(\n            'flex cursor-pointer select-none items-center justify-between gap-3 rounded-md px-2.5 py-2 text-sm outline-none transition-colors focus:bg-[var(--cf-surface-muted)] data-[disabled]:pointer-events-none data-[disabled]:opacity-45',\n            item.destructive && 'text-[var(--cf-destructive)] focus:bg-[var(--cf-destructive)]/10',\n          )}\n        >\n          <span className=\"flex items-center gap-2\">\n            {IconComp && (\n              <IconComp\n                className={cn('h-4 w-4', item.destructive ? 'text-[var(--cf-destructive)]' : 'text-[var(--cf-muted-fg)]')}\n                aria-hidden=\"true\"\n              />\n            )}\n            {item.label}\n          </span>\n          {item.shortcut && (\n            <span className=\"font-mono text-[11px] text-[var(--cf-muted-fg)]\">{item.shortcut}</span>\n          )}\n        </DropdownPrimitive.Item>\n      </React.Fragment>\n    );\n  });\n\nexport const DropdownMenu: React.FC<DropdownMenuProps> = ({\n  trigger,\n  items,\n  align = 'start',\n  width = 220,\n  itemGap = 2,\n  shape = 'rounded',\n  customRadius,\n}) => {\n  return (\n    <DropdownPrimitive.Root>\n      <DropdownPrimitive.Trigger asChild>{trigger}</DropdownPrimitive.Trigger>\n      <DropdownPrimitive.Portal>\n        <DropdownPrimitive.Content\n          align={align}\n          sideOffset={8}\n          className=\"z-50 flex flex-col border border-[var(--cf-border-strong)] bg-[var(--cf-popover)] p-1.5 text-[var(--cf-popover-fg)]\"\n          style={{\n            width,\n            gap: itemGap,\n            borderRadius: resolveRadius(shape, customRadius),\n            boxShadow: 'var(--cf-shadow-elevated)',\n          }}\n        >\n          {renderItems(items)}\n        </DropdownPrimitive.Content>\n      </DropdownPrimitive.Portal>\n    </DropdownPrimitive.Root>\n  );\n};\n\nDropdownMenu.displayName = 'DropdownMenu';\n"
+    }
+  ]
+}

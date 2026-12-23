@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "description": "Anchored interactive overlay with focus management and spring entrance.",
+  "dependencies": [
+    "@radix-ui/react-popover",
+    "motion",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "category": "Overlay",
+    "supports3D": false,
+    "supportedAnimations": [
+      "spring",
+      "fade",
+      "scale"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/react/src/components/Popover.tsx",
+      "target": "components/ui/popover.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport * as PopoverPrimitive from '@radix-ui/react-popover';\nimport { motion } from 'motion/react';\nimport type { ShapePreset } from '@codefondh/tokens';\nimport { cn, resolveRadius } from '../utilities/cn';\nimport { useReducedMotion } from '../hooks/useReducedMotion';\n\nexport interface PopoverProps {\n  trigger: React.ReactNode;\n  children: React.ReactNode;\n  side?: 'top' | 'right' | 'bottom' | 'left';\n  align?: 'start' | 'center' | 'end';\n  sideOffset?: number;\n  width?: number;\n  showArrow?: boolean;\n  shape?: ShapePreset;\n  customRadius?: number;\n  transitionPreset?: 'spring' | 'fade' | 'scale';\n  open?: boolean;\n  onOpenChange?: (open: boolean) => void;\n}\n\nexport const Popover: React.FC<PopoverProps> = ({\n  trigger,\n  children,\n  side = 'bottom',\n  align = 'center',\n  sideOffset = 10,\n  width = 280,\n  showArrow = true,\n  shape = 'rounded',\n  customRadius,\n  transitionPreset = 'spring',\n  open,\n  onOpenChange,\n}) => {\n  const reduced = useReducedMotion();\n\n  const initial = reduced\n    ? false\n    : transitionPreset === 'fade'\n      ? { opacity: 0 }\n      : transitionPreset === 'scale'\n        ? { opacity: 0, scale: 0.94 }\n        : { opacity: 0, scale: 0.93, y: side === 'top' ? 6 : -6 };\n\n  return (\n    <PopoverPrimitive.Root open={open} onOpenChange={onOpenChange}>\n      <PopoverPrimitive.Trigger asChild>{trigger}</PopoverPrimitive.Trigger>\n      <PopoverPrimitive.Portal>\n        <PopoverPrimitive.Content side={side} align={align} sideOffset={sideOffset} asChild>\n          <motion.div\n            initial={initial}\n            animate={reduced ? undefined : { opacity: 1, scale: 1, y: 0 }}\n            transition={\n              transitionPreset === 'spring'\n                ? { type: 'spring', stiffness: 420, damping: 28 }\n                : { duration: 0.16, ease: [0.22, 1, 0.36, 1] }\n            }\n            className={cn(\n              'z-50 border border-[var(--cf-border-strong)] bg-[var(--cf-popover)] p-4 text-sm text-[var(--cf-popover-fg)] outline-none',\n            )}\n            style={{\n              width,\n              borderRadius: resolveRadius(shape, customRadius),\n              boxShadow: 'var(--cf-shadow-elevated)',\n            }}\n          >\n            {children}\n            {showArrow && (\n              <PopoverPrimitive.Arrow className=\"fill-[var(--cf-popover)]\" />\n            )}\n          </motion.div>\n        </PopoverPrimitive.Content>\n      </PopoverPrimitive.Portal>\n    </PopoverPrimitive.Root>\n  );\n};\n\nPopover.displayName = 'Popover';\n"
+    }
+  ]
+}

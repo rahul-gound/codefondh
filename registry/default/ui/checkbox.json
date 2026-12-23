@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "type": "registry:ui",
+  "title": "Checkbox",
+  "description": "Native-backed checkbox with SVG checkmark draw and scale feedback.",
+  "dependencies": [
+    "motion",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "category": "Form",
+    "supports3D": false,
+    "supportedAnimations": [
+      "none",
+      "scale",
+      "spring"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/react/src/components/Checkbox.tsx",
+      "target": "components/ui/checkbox.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { motion } from 'motion/react';\nimport { cn, sanitizeColor } from '../utilities/cn';\nimport { useReducedMotion } from '../hooks/useReducedMotion';\n\nexport interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'type'> {\n  label?: string;\n  description?: string;\n  shape?: 'square' | 'rounded' | 'circle';\n  size?: 'sm' | 'md' | 'lg';\n  accentColor?: string;\n  labelGap?: number;\n}\n\nconst boxSize = {\n  sm: 16,\n  md: 20,\n  lg: 24,\n};\n\nconst radiusMap = {\n  square: '2px',\n  rounded: '6px',\n  circle: '9999px',\n};\n\nexport const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(\n  (\n    {\n      id,\n      className,\n      label,\n      description,\n      shape = 'rounded',\n      size = 'md',\n      accentColor,\n      labelGap = 10,\n      checked,\n      defaultChecked,\n      disabled,\n      onChange,\n      ...props\n    },\n    ref,\n  ) => {\n    const autoId = React.useId();\n    const inputId = id || autoId;\n    const reduced = useReducedMotion();\n    const [innerChecked, setInnerChecked] = React.useState(Boolean(defaultChecked));\n    const isControlled = checked !== undefined;\n    const isChecked = isControlled ? Boolean(checked) : innerChecked;\n\n    const px = boxSize[size];\n    const fill = sanitizeColor(accentColor) ?? 'var(--cf-accent)';\n\n    return (\n      <label\n        htmlFor={inputId}\n        className={cn(\n          'inline-flex items-start select-none cursor-pointer',\n          disabled && 'opacity-50 cursor-not-allowed',\n          className,\n        )}\n        style={{ gap: labelGap }}\n      >\n        <span className=\"relative inline-flex shrink-0 items-center justify-center pt-0.5\">\n          <input\n            ref={ref}\n            id={inputId}\n            type=\"checkbox\"\n            checked={isControlled ? checked : undefined}\n            defaultChecked={!isControlled ? defaultChecked : undefined}\n            disabled={disabled}\n            onChange={(e) => {\n              if (!isControlled) setInnerChecked(e.target.checked);\n              onChange?.(e);\n            }}\n            className=\"peer sr-only\"\n            {...props}\n          />\n          <motion.span\n            aria-hidden=\"true\"\n            animate={\n              reduced\n                ? undefined\n                : isChecked\n                  ? { scale: [1, 1.09, 1] }\n                  : { scale: 1 }\n            }\n            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}\n            className=\"flex items-center justify-center border transition-colors duration-180 peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--cf-ring)] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[var(--cf-bg)]\"\n            style={{\n              width: px,\n              height: px,\n              borderRadius: radiusMap[shape],\n              backgroundColor: isChecked ? fill : 'var(--cf-surface)',\n              borderColor: isChecked ? fill : 'var(--cf-border-strong)',\n            }}\n          >\n            <svg\n              width={px * 0.68}\n              height={px * 0.68}\n              viewBox=\"0 0 16 16\"\n              fill=\"none\"\n              aria-hidden=\"true\"\n            >\n              <motion.path\n                d=\"M3.2 8.4L6.4 11.6L12.8 4.8\"\n                stroke=\"#FFFFFF\"\n                strokeWidth={2.2}\n                strokeLinecap=\"round\"\n                strokeLinejoin=\"round\"\n                initial={false}\n                animate={{ pathLength: isChecked ? 1 : 0, opacity: isChecked ? 1 : 0 }}\n                transition={{ duration: reduced ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}\n              />\n            </svg>\n          </motion.span>\n        </span>\n        {(label || description) && (\n          <span className=\"flex flex-col gap-0.5 leading-snug\">\n            {label && <span className=\"text-sm font-medium text-[var(--cf-fg)]\">{label}</span>}\n            {description && <span className=\"text-xs text-[var(--cf-muted-fg)]\">{description}</span>}\n          </span>\n        )}\n      </label>\n    );\n  },\n);\n\nCheckbox.displayName = 'Checkbox';\n"
+    }
+  ]
+}

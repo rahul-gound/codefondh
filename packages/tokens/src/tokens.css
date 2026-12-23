@@ -1,0 +1,146 @@
+:root,
+[data-theme="light"] {
+  --cf-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --cf-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --cf-bg: #FAFAFA;
+  --cf-fg: #0A0A0B;
+  --cf-surface: #FFFFFF;
+  --cf-surface-elevated: #FFFFFF;
+  --cf-surface-muted: #F4F4F5;
+  --cf-card: #FFFFFF;
+  --cf-card-fg: #0A0A0B;
+  --cf-popover: #FFFFFF;
+  --cf-popover-fg: #0A0A0B;
+
+  --cf-primary: #0A0A0B;
+  --cf-primary-fg: #FAFAFA;
+  --cf-secondary: #F4F4F5;
+  --cf-secondary-fg: #18181B;
+  --cf-muted: #F4F4F5;
+  --cf-muted-fg: #63636B;
+  --cf-accent: #2563EB;
+  --cf-accent-fg: #FFFFFF;
+  --cf-accent-soft: #EFF6FF;
+  --cf-destructive: #E11D48;
+  --cf-destructive-fg: #FFFFFF;
+  --cf-success: #059669;
+  --cf-success-fg: #FFFFFF;
+  --cf-warning: #D97706;
+  --cf-warning-fg: #FFFFFF;
+
+  --cf-border: rgba(9, 9, 11, 0.09);
+  --cf-border-strong: rgba(9, 9, 11, 0.16);
+  --cf-input: rgba(9, 9, 11, 0.12);
+  --cf-ring: #2563EB;
+
+  --cf-radius-none: 0px;
+  --cf-radius-square: 2px;
+  --cf-radius-sm: 6px;
+  --cf-radius-md: 10px;
+  --cf-radius-lg: 14px;
+  --cf-radius-squircle: 18px;
+  --cf-radius-xl: 20px;
+  --cf-radius-pill: 9999px;
+
+  --cf-shadow-none: none;
+  --cf-shadow-subtle: 0 1px 2px rgba(9, 9, 11, 0.04);
+  --cf-shadow-soft: 0 1px 2px rgba(9, 9, 11, 0.04), 0 4px 12px rgba(9, 9, 11, 0.05);
+  --cf-shadow-medium: 0 2px 6px rgba(9, 9, 11, 0.05), 0 12px 32px rgba(9, 9, 11, 0.08);
+  --cf-shadow-elevated: 0 4px 12px rgba(9, 9, 11, 0.06), 0 24px 48px rgba(9, 9, 11, 0.12);
+  --cf-shadow-glow: 0 0 0 1px rgba(37, 99, 235, 0.25), 0 8px 24px rgba(37, 99, 235, 0.16);
+
+  --cf-shimmer-base: rgba(9, 9, 11, 0.06);
+  --cf-shimmer-highlight: rgba(255, 255, 255, 0.72);
+  --cf-spotlight: rgba(37, 99, 235, 0.09);
+  --cf-glass-bg: rgba(255, 255, 255, 0.72);
+  --cf-glass-border: rgba(9, 9, 11, 0.08);
+
+  color-scheme: light;
+}
+
+.dark,
+[data-theme="dark"] {
+  --cf-bg: #09090B;
+  --cf-fg: #FAFAFA;
+  --cf-surface: #111113;
+  --cf-surface-elevated: #18181B;
+  --cf-surface-muted: #1F1F23;
+  --cf-card: #111113;
+  --cf-card-fg: #FAFAFA;
+  --cf-popover: #141417;
+  --cf-popover-fg: #FAFAFA;
+
+  --cf-primary: #FAFAFA;
+  --cf-primary-fg: #09090B;
+  --cf-secondary: #1F1F23;
+  --cf-secondary-fg: #FAFAFA;
+  --cf-muted: #18181B;
+  --cf-muted-fg: #A1A1AA;
+  --cf-accent: #3B82F6;
+  --cf-accent-fg: #FFFFFF;
+  --cf-accent-soft: rgba(59, 130, 246, 0.14);
+  --cf-destructive: #F43F5E;
+  --cf-destructive-fg: #FFFFFF;
+  --cf-success: #10B981;
+  --cf-success-fg: #09090B;
+  --cf-warning: #F59E0B;
+  --cf-warning-fg: #09090B;
+
+  --cf-border: rgba(255, 255, 255, 0.09);
+  --cf-border-strong: rgba(255, 255, 255, 0.16);
+  --cf-input: rgba(255, 255, 255, 0.12);
+  --cf-ring: #3B82F6;
+
+  --cf-shadow-none: none;
+  --cf-shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --cf-shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.35);
+  --cf-shadow-medium: 0 2px 8px rgba(0, 0, 0, 0.45), 0 14px 36px rgba(0, 0, 0, 0.5);
+  --cf-shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.55), 0 28px 60px rgba(0, 0, 0, 0.65);
+  --cf-shadow-glow: 0 0 0 1px rgba(59, 130, 246, 0.35), 0 8px 28px rgba(59, 130, 246, 0.24);
+
+  --cf-shimmer-base: rgba(255, 255, 255, 0.06);
+  --cf-shimmer-highlight: rgba(255, 255, 255, 0.16);
+  --cf-spotlight: rgba(96, 165, 250, 0.12);
+  --cf-glass-bg: rgba(24, 24, 27, 0.68);
+  --cf-glass-border: rgba(255, 255, 255, 0.1);
+
+  color-scheme: dark;
+}
+
+@keyframes cf-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes cf-shimmer-reverse {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes cf-ripple {
+  0% { transform: scale(0); opacity: 0.38; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+@keyframes cf-pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.48; }
+}
+
+@keyframes cf-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cf-indeterminate {
+  0% { transform: translateX(-100%) scaleX(0.45); }
+  50% { transform: translateX(20%) scaleX(0.65); }
+  100% { transform: translateX(180%) scaleX(0.45); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-motion-safe {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "Reduced-motion-safe loading placeholder with shimmer, pulse, and static modes.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "category": "Feedback",
+    "supports3D": false,
+    "supportedAnimations": [
+      "none",
+      "shimmer"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/react/src/components/Skeleton.tsx",
+      "target": "components/ui/skeleton.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { cn, sanitizeColor } from '../utilities/cn';\nimport { useReducedMotion } from '../hooks/useReducedMotion';\n\nexport interface SkeletonProps {\n  width?: string | number;\n  height?: string | number;\n  shape?: 'line' | 'rect' | 'circle' | 'rounded';\n  customRadius?: number;\n  mode?: 'shimmer' | 'pulse' | 'static';\n  speed?: number;\n  direction?: 'ltr' | 'rtl';\n  shimmerColor?: string;\n  label?: string;\n  className?: string;\n}\n\nconst radiusMap = {\n  line: '6px',\n  rect: '4px',\n  rounded: '12px',\n  circle: '9999px',\n};\n\nexport const Skeleton: React.FC<SkeletonProps> = ({\n  width = '100%',\n  height = 18,\n  shape = 'rounded',\n  customRadius,\n  mode = 'shimmer',\n  speed = 1.6,\n  direction = 'ltr',\n  shimmerColor,\n  label = 'Loading content',\n  className,\n}) => {\n  const reduced = useReducedMotion();\n  const effectiveMode = reduced ? 'static' : mode;\n  const safeHighlight = sanitizeColor(shimmerColor) ?? 'var(--cf-shimmer-highlight)';\n\n  return (\n    <div\n      role=\"status\"\n      aria-label={label}\n      className={cn('relative overflow-hidden bg-[var(--cf-shimmer-base)]', className)}\n      style={{\n        width,\n        height,\n        borderRadius: typeof customRadius === 'number' ? `${customRadius}px` : radiusMap[shape],\n        animation:\n          effectiveMode === 'pulse' ? `cf-pulse-soft ${speed}s ease-in-out infinite` : undefined,\n      }}\n    >\n      {effectiveMode === 'shimmer' && (\n        <span\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0\"\n          style={{\n            background: `linear-gradient(90deg, transparent 0%, ${safeHighlight} 50%, transparent 100%)`,\n            animation: `${direction === 'rtl' ? 'cf-shimmer-reverse' : 'cf-shimmer'} ${speed}s ease-in-out infinite`,\n          }}\n        />\n      )}\n      <span className=\"sr-only\">{label}</span>\n    </div>\n  );\n};\n\nSkeleton.displayName = 'Skeleton';\n"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import "@codefondh/tokens/tokens.css";
+
+@source "../../../packages/react/src";
+@source "../../../packages/renderer/src";
+
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--cf-font-sans);
+    background-color: var(--cf-bg);
+    color: var(--cf-fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  code, pre {
+    font-family: var(--cf-font-mono);
+  }
+}
+
+.cf-dot-grid {
+  background-image: radial-gradient(var(--cf-border-strong) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.cf-subtle-grid {
+  background-image:
+    linear-gradient(to right, var(--cf-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cf-border) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Crisp custom scrollbars for studio panels */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cf-border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cf-muted-fg);
+}

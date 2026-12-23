@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "Contextual hover and focus hint powered by Radix Tooltip.",
+  "dependencies": [
+    "@radix-ui/react-tooltip",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "category": "Overlay",
+    "supports3D": false,
+    "supportedAnimations": [
+      "fade",
+      "scale"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/react/src/components/Tooltip.tsx",
+      "target": "components/ui/tooltip.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport * as TooltipPrimitive from '@radix-ui/react-tooltip';\nimport { cn, sanitizeColor } from '../utilities/cn';\n\nexport interface TooltipProps {\n  children: React.ReactNode;\n  content: React.ReactNode;\n  side?: 'top' | 'right' | 'bottom' | 'left';\n  delayDuration?: number;\n  sideOffset?: number;\n  showArrow?: boolean;\n  maxWidth?: number;\n  background?: string;\n  foreground?: string;\n}\n\nexport const TooltipProvider = TooltipPrimitive.Provider;\n\nexport const Tooltip: React.FC<TooltipProps> = ({\n  children,\n  content,\n  side = 'top',\n  delayDuration = 220,\n  sideOffset = 8,\n  showArrow = true,\n  maxWidth = 240,\n  background,\n  foreground,\n}) => {\n  const safeBg = sanitizeColor(background) ?? 'var(--cf-primary)';\n  const safeFg = sanitizeColor(foreground) ?? 'var(--cf-primary-fg)';\n\n  return (\n    <TooltipPrimitive.Provider delayDuration={delayDuration}>\n      <TooltipPrimitive.Root>\n        <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>\n        <TooltipPrimitive.Portal>\n          <TooltipPrimitive.Content\n            side={side}\n            sideOffset={sideOffset}\n            className={cn(\n              'z-50 rounded-lg px-3 py-1.5 text-xs font-medium shadow-md transition-opacity duration-150',\n              'data-[state=delayed-open]:animate-in data-[state=closed]:animate-out',\n            )}\n            style={{\n              maxWidth,\n              backgroundColor: safeBg,\n              color: safeFg,\n              boxShadow: 'var(--cf-shadow-medium)',\n            }}\n          >\n            {content}\n            {showArrow && <TooltipPrimitive.Arrow style={{ fill: safeBg }} />}\n          </TooltipPrimitive.Content>\n        </TooltipPrimitive.Portal>\n      </TooltipPrimitive.Root>\n    </TooltipPrimitive.Provider>\n  );\n};\n\nTooltip.displayName = 'Tooltip';\n"
+    }
+  ]
+}

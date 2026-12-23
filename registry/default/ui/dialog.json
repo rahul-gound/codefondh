@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "type": "registry:ui",
+  "title": "Dialog",
+  "description": "Accessible modal dialog with focus trap, backdrop blur, and animated entrance.",
+  "dependencies": [
+    "@radix-ui/react-dialog",
+    "motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "category": "Overlay",
+    "supports3D": false,
+    "supportedAnimations": [
+      "scale",
+      "slide",
+      "fade"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/react/src/components/Dialog.tsx",
+      "target": "components/ui/dialog.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport * as DialogPrimitive from '@radix-ui/react-dialog';\nimport { motion } from 'motion/react';\nimport { X } from 'lucide-react';\nimport type { ShapePreset, ShadowPreset } from '@codefondh/tokens';\nimport { cn, resolveRadius, resolveShadow } from '../utilities/cn';\nimport { useReducedMotion } from '../hooks/useReducedMotion';\n\nexport interface DialogProps {\n  open?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  trigger?: React.ReactNode;\n  title: string;\n  description?: string;\n  children?: React.ReactNode;\n  footer?: React.ReactNode;\n  maxWidth?: number;\n  backdropBlur?: number;\n  backdropOpacity?: number;\n  shape?: ShapePreset;\n  customRadius?: number;\n  shadow?: ShadowPreset;\n  entrance?: 'scale' | 'slide' | 'fade';\n}\n\nexport const Dialog: React.FC<DialogProps> = ({\n  open,\n  onOpenChange,\n  trigger,\n  title,\n  description,\n  children,\n  footer,\n  maxWidth = 460,\n  backdropBlur = 6,\n  backdropOpacity = 0.45,\n  shape = 'squircle',\n  customRadius,\n  shadow = 'elevated',\n  entrance = 'scale',\n}) => {\n  const reduced = useReducedMotion();\n\n  const initial = reduced\n    ? false\n    : entrance === 'fade'\n      ? { opacity: 0 }\n      : entrance === 'slide'\n        ? { opacity: 0, y: 18 }\n        : { opacity: 0, scale: 0.95, y: 8 };\n\n  return (\n    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>\n      {trigger && <DialogPrimitive.Trigger asChild>{trigger}</DialogPrimitive.Trigger>}\n      <DialogPrimitive.Portal>\n        <DialogPrimitive.Overlay\n          className=\"fixed inset-0 z-50\"\n          style={{\n            backgroundColor: `rgba(9, 9, 11, ${backdropOpacity})`,\n            backdropFilter: backdropBlur > 0 ? `blur(${backdropBlur}px)` : undefined,\n          }}\n        />\n        <DialogPrimitive.Content\n          className=\"fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 outline-none\"\n          style={{ maxWidth }}\n        >\n          <motion.div\n            initial={initial}\n            animate={reduced ? undefined : { opacity: 1, scale: 1, y: 0 }}\n            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}\n            className=\"relative border border-[var(--cf-border-strong)] bg-[var(--cf-card)] p-6 text-[var(--cf-card-fg)]\"\n            style={{\n              borderRadius: resolveRadius(shape, customRadius),\n              boxShadow: resolveShadow(shadow),\n            }}\n          >\n            <div className=\"flex items-start justify-between gap-4\">\n              <div className=\"flex flex-col gap-1\">\n                <DialogPrimitive.Title className=\"text-base font-semibold tracking-tight text-[var(--cf-fg)]\">\n                  {title}\n                </DialogPrimitive.Title>\n                {description && (\n                  <DialogPrimitive.Description className=\"text-sm leading-relaxed text-[var(--cf-muted-fg)]\">\n                    {description}\n                  </DialogPrimitive.Description>\n                )}\n              </div>\n              <DialogPrimitive.Close\n                aria-label=\"Close dialog\"\n                className=\"inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--cf-muted-fg)] transition-colors hover:bg-[var(--cf-surface-muted)] hover:text-[var(--cf-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cf-ring)] cursor-pointer\"\n              >\n                <X className=\"h-4 w-4\" aria-hidden=\"true\" />\n              </DialogPrimitive.Close>\n            </div>\n            {children && <div className={cn('mt-4 text-sm')}>{children}</div>}\n            {footer && <div className=\"mt-6 flex items-center justify-end gap-2\">{footer}</div>}\n          </motion.div>\n        </DialogPrimitive.Content>\n      </DialogPrimitive.Portal>\n    </DialogPrimitive.Root>\n  );\n};\n\nDialog.displayName = 'Dialog';\n"
+    }
+  ]
+}

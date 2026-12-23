@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "type": "registry:ui",
+  "title": "Toast",
+  "description": "Polite status notification with progress indicator and hover pause.",
+  "dependencies": [
+    "motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "category": "Feedback",
+    "supports3D": false,
+    "supportedAnimations": [
+      "none",
+      "slide",
+      "bounce",
+      "fade"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/react/src/components/Toast.tsx",
+      "target": "components/ui/toast.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { motion } from 'motion/react';\nimport { X } from 'lucide-react';\nimport type { ShapePreset } from '@codefondh/tokens';\nimport { cn, resolveRadius, sanitizeColor } from '../utilities/cn';\nimport { resolveIcon, type IconName } from '../utilities/icons';\nimport { useReducedMotion } from '../hooks/useReducedMotion';\n\nexport interface ToastProps {\n  title: string;\n  description?: string;\n  variant?: 'default' | 'success' | 'warning' | 'destructive';\n  icon?: IconName;\n  showProgress?: boolean;\n  progressPercent?: number;\n  duration?: number;\n  width?: number;\n  shape?: ShapePreset;\n  customRadius?: number;\n  background?: string;\n  foreground?: string;\n  entrance?: 'slide' | 'bounce' | 'fade';\n  onDismiss?: () => void;\n  className?: string;\n}\n\nconst variantIcon: Record<NonNullable<ToastProps['variant']>, IconName> = {\n  default: 'info',\n  success: 'check-circle',\n  warning: 'alert-triangle',\n  destructive: 'alert-circle',\n};\n\nconst variantAccent: Record<NonNullable<ToastProps['variant']>, string> = {\n  default: 'var(--cf-accent)',\n  success: 'var(--cf-success)',\n  warning: 'var(--cf-warning)',\n  destructive: 'var(--cf-destructive)',\n};\n\nexport const Toast: React.FC<ToastProps> = ({\n  title,\n  description,\n  variant = 'default',\n  icon,\n  showProgress = true,\n  progressPercent = 68,\n  width = 360,\n  shape = 'rounded',\n  customRadius,\n  background,\n  foreground,\n  entrance = 'slide',\n  onDismiss,\n  className,\n}) => {\n  const reduced = useReducedMotion();\n  const [paused, setPaused] = React.useState(false);\n  const IconComp = resolveIcon(icon ?? variantIcon[variant]);\n  const safeBg = sanitizeColor(background);\n  const safeFg = sanitizeColor(foreground);\n\n  return (\n    <motion.div\n      role=\"status\"\n      aria-live=\"polite\"\n      onMouseEnter={() => setPaused(true)}\n      onMouseLeave={() => setPaused(false)}\n      initial={\n        reduced\n          ? false\n          : entrance === 'fade'\n            ? { opacity: 0 }\n            : entrance === 'bounce'\n              ? { opacity: 0, y: 20, scale: 0.94 }\n              : { opacity: 0, y: 12 }\n      }\n      animate={reduced ? undefined : { opacity: 1, y: 0, scale: 1 }}\n      transition={\n        entrance === 'bounce'\n          ? { type: 'spring', stiffness: 420, damping: 20 }\n          : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }\n      }\n      className={cn(\n        'relative overflow-hidden border border-[var(--cf-border-strong)] bg-[var(--cf-popover)] text-[var(--cf-popover-fg)]',\n        className,\n      )}\n      style={{\n        width: '100%',\n        maxWidth: width,\n        borderRadius: resolveRadius(shape, customRadius),\n        boxShadow: 'var(--cf-shadow-elevated)',\n        ...(safeBg ? { backgroundColor: safeBg } : {}),\n        ...(safeFg ? { color: safeFg } : {}),\n      }}\n    >\n      <div className=\"flex items-start gap-3 p-4\">\n        {IconComp && (\n          <IconComp\n            className=\"mt-0.5 h-4.5 w-4.5 shrink-0\"\n            style={{ color: variantAccent[variant] }}\n            aria-hidden=\"true\"\n          />\n        )}\n        <div className=\"min-w-0 flex-1\">\n          <div className=\"text-sm font-semibold leading-snug\">{title}</div>\n          {description && (\n            <div className=\"mt-0.5 text-xs leading-relaxed text-[var(--cf-muted-fg)]\">\n              {description}\n            </div>\n          )}\n          {paused && (\n            <span className=\"mt-1 inline-block text-[10px] font-medium uppercase tracking-wider text-[var(--cf-muted-fg)]\">\n              Paused\n            </span>\n          )}\n        </div>\n        {onDismiss && (\n          <button\n            type=\"button\"\n            aria-label=\"Dismiss notification\"\n            onClick={onDismiss}\n            className=\"inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[var(--cf-muted-fg)] transition-colors hover:bg-[var(--cf-surface-muted)] hover:text-[var(--cf-fg)] cursor-pointer\"\n          >\n            <X className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n          </button>\n        )}\n      </div>\n\n      {showProgress && (\n        <div className=\"h-[3px] w-full bg-[var(--cf-surface-muted)]\">\n          <div\n            className=\"h-full transition-all duration-300\"\n            style={{\n              width: `${Math.max(0, Math.min(100, progressPercent))}%`,\n              backgroundColor: variantAccent[variant],\n            }}\n          />\n        </div>\n      )}\n    </motion.div>\n  );\n};\n\nToast.displayName = 'Toast';\n"
+    }
+  ]
+}

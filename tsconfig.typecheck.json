@@ -1,0 +1,24 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@codefondh/tokens": ["packages/tokens/src/index.ts"],
+      "@codefondh/react": ["packages/react/src/index.ts"],
+      "@codefondh/ai": ["packages/ai/src/index.ts"],
+      "@codefondh/renderer": ["packages/renderer/src/index.ts"],
+      "@codefondh/mcp": ["packages/mcp/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*",
+    "apps/website/src/**/*",
+    "scripts/**/*",
+    "tests/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "apps/website/dist"
+  ]
+}

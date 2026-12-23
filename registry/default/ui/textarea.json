@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "Multi-line input with auto-grow, word count, and character count.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "category": "Form",
+    "supports3D": false,
+    "supportedAnimations": [
+      "none",
+      "fade"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/react/src/components/Textarea.tsx",
+      "target": "components/ui/textarea.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport type { ShapePreset } from '@codefondh/tokens';\nimport { cn, resolveRadius, sanitizeColor } from '../utilities/cn';\n\nexport interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {\n  label?: string;\n  description?: string;\n  error?: string;\n  minHeight?: number;\n  maxHeight?: number;\n  resize?: 'none' | 'vertical' | 'horizontal' | 'both';\n  autoGrow?: boolean;\n  showCount?: boolean;\n  showWordCount?: boolean;\n  shape?: ShapePreset;\n  customRadius?: number;\n  background?: string;\n  borderColor?: string;\n}\n\nexport const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(\n  (\n    {\n      id,\n      className,\n      label,\n      description,\n      error,\n      minHeight = 96,\n      maxHeight = 280,\n      resize = 'vertical',\n      autoGrow = true,\n      showCount = false,\n      showWordCount = false,\n      shape = 'rounded',\n      customRadius,\n      background,\n      borderColor,\n      value,\n      defaultValue,\n      maxLength,\n      onChange,\n      style,\n      ...props\n    },\n    ref,\n  ) => {\n    const autoId = React.useId();\n    const areaId = id || autoId;\n    const descId = `${areaId}-desc`;\n    const errId = `${areaId}-err`;\n    const innerRef = React.useRef<HTMLTextAreaElement | null>(null);\n    const [focused, setFocused] = React.useState(false);\n    const [innerVal, setInnerVal] = React.useState(String(defaultValue ?? ''));\n    const isControlled = value !== undefined;\n    const text = isControlled ? String(value) : innerVal;\n\n    const words = text.trim() ? text.trim().split(/\\s+/).length : 0;\n\n    const syncHeight = React.useCallback(() => {\n      if (!autoGrow || !innerRef.current) return;\n      innerRef.current.style.height = 'auto';\n      const next = Math.min(maxHeight, Math.max(minHeight, innerRef.current.scrollHeight));\n      innerRef.current.style.height = `${next}px`;\n    }, [autoGrow, maxHeight, minHeight]);\n\n    React.useEffect(() => {\n      syncHeight();\n    }, [text, syncHeight]);\n\n    const safeBg = sanitizeColor(background);\n    const safeBorder = sanitizeColor(borderColor);\n\n    return (\n      <div className=\"flex w-full flex-col gap-1.5\">\n        {label && (\n          <label htmlFor={areaId} className=\"text-[13px] font-medium text-[var(--cf-fg)]\">\n            {label}\n          </label>\n        )}\n        <textarea\n          ref={(node) => {\n            innerRef.current = node;\n            if (typeof ref === 'function') ref(node);\n            else if (ref) (ref as React.MutableRefObject<HTMLTextAreaElement | null>).current = node;\n          }}\n          id={areaId}\n          value={isControlled ? value : undefined}\n          defaultValue={!isControlled ? defaultValue : undefined}\n          maxLength={maxLength}\n          aria-invalid={Boolean(error) || undefined}\n          aria-describedby={\n            [error ? errId : null, description ? descId : null].filter(Boolean).join(' ') || undefined\n          }\n          onFocus={(e) => {\n            setFocused(true);\n            props.onFocus?.(e);\n          }}\n          onBlur={(e) => {\n            setFocused(false);\n            props.onBlur?.(e);\n          }}\n          onChange={(e) => {\n            if (!isControlled) setInnerVal(e.target.value);\n            syncHeight();\n            onChange?.(e);\n          }}\n          className={cn(\n            'w-full border bg-[var(--cf-surface)] px-3 py-2.5 text-sm leading-relaxed text-[var(--cf-fg)] placeholder:text-[var(--cf-muted-fg)]/70 transition-all duration-200 focus:outline-none disabled:opacity-55 disabled:cursor-not-allowed',\n            className,\n          )}\n          style={{\n            borderRadius: resolveRadius(shape, customRadius),\n            borderColor: error\n              ? 'var(--cf-destructive)'\n              : focused\n                ? 'var(--cf-ring)'\n                : safeBorder ?? 'var(--cf-input)',\n            boxShadow: focused\n              ? error\n                ? '0 0 0 3px rgba(225, 29, 72, 0.16)'\n                : '0 0 0 3px rgba(37, 99, 235, 0.14)'\n              : undefined,\n            minHeight,\n            maxHeight,\n            resize: autoGrow ? 'none' : resize,\n            ...(safeBg ? { backgroundColor: safeBg } : {}),\n            ...style,\n          }}\n          {...props}\n        />\n        {(error || description || showCount || showWordCount) && (\n          <div className=\"flex items-center justify-between gap-3 text-xs\">\n            <div className=\"min-w-0\">\n              {error ? (\n                <p id={errId} role=\"alert\" className=\"font-medium text-[var(--cf-destructive)]\">\n                  {error}\n                </p>\n              ) : description ? (\n                <p id={descId} className=\"text-[var(--cf-muted-fg)]\">\n                  {description}\n                </p>\n              ) : null}\n            </div>\n            {(showCount || showWordCount) && (\n              <span className=\"shrink-0 tabular-nums text-[var(--cf-muted-fg)]\">\n                {showWordCount ? `${words} ${words === 1 ? 'word' : 'words'}` : ''}\n                {showWordCount && showCount ? ' · ' : ''}\n                {showCount ? `${text.length}${maxLength ? `/${maxLength}` : ''} chars` : ''}\n              </span>\n            )}\n          </div>\n        )}\n      </div>\n    );\n  },\n);\n\nTextarea.displayName = 'Textarea';\n"
+    }
+  ]
+}

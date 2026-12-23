@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilt-card",
+  "type": "registry:ui",
+  "title": "TiltCard",
+  "description": "Interactive CSS 3D perspective card with glare and parallax depth.",
+  "dependencies": [
+    "motion",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "category": "Visual & 3D",
+    "supports3D": true,
+    "supportedAnimations": [
+      "none",
+      "tilt",
+      "parallax",
+      "spring"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/react/src/components/TiltCard.tsx",
+      "target": "components/ui/tilt-card.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { motion, useMotionValue, useSpring, useTransform } from 'motion/react';\nimport type { ShapePreset, ShadowPreset } from '@codefondh/tokens';\nimport { cn, resolveRadius, resolveShadow, sanitizeColor } from '../utilities/cn';\nimport { useReducedMotion } from '../hooks/useReducedMotion';\n\nexport interface TiltCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  perspective?: number;\n  maxTilt?: number;\n  depth?: number;\n  glare?: boolean;\n  glareOpacity?: number;\n  parallax?: boolean;\n  scaleOnHover?: number;\n  springStiffness?: number;\n  springDamping?: number;\n  shape?: ShapePreset;\n  customRadius?: number;\n  shadow?: ShadowPreset;\n  padding?: number;\n  background?: string;\n  borderColor?: string;\n}\n\nexport const TiltCard = React.forwardRef<HTMLDivElement, TiltCardProps>(\n  (\n    {\n      className,\n      perspective = 1000,\n      maxTilt = 14,\n      depth = 28,\n      glare = true,\n      glareOpacity = 0.22,\n      parallax = true,\n      scaleOnHover = 1.018,\n      springStiffness = 240,\n      springDamping = 22,\n      shape = 'squircle',\n      customRadius,\n      shadow = 'medium',\n      padding = 24,\n      background,\n      borderColor,\n      children,\n      style,\n      onPointerMove,\n      onPointerLeave,\n      ...props\n    },\n    ref,\n  ) => {\n    const reduced = useReducedMotion();\n    const px = useMotionValue(0);\n    const py = useMotionValue(0);\n    const active = useMotionValue(0);\n\n    const springConfig = { stiffness: springStiffness, damping: springDamping, mass: 0.8 };\n    const sx = useSpring(px, springConfig);\n    const sy = useSpring(py, springConfig);\n    const sActive = useSpring(active, { stiffness: 260, damping: 28 });\n\n    const rotateX = useTransform(sy, [-0.5, 0.5], [maxTilt, -maxTilt]);\n    const rotateY = useTransform(sx, [-0.5, 0.5], [-maxTilt, maxTilt]);\n    const cardScale = useTransform(sActive, [0, 1], [1, scaleOnHover]);\n    const innerX = useTransform(sx, [-0.5, 0.5], parallax ? [-depth * 0.22, depth * 0.22] : [0, 0]);\n    const innerY = useTransform(sy, [-0.5, 0.5], parallax ? [-depth * 0.22, depth * 0.22] : [0, 0]);\n\n    const [glareState, setGlareState] = React.useState({ x: 50, y: 50, show: false });\n\n    const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {\n      if (reduced || e.pointerType === 'touch') {\n        onPointerMove?.(e);\n        return;\n      }\n      const rect = e.currentTarget.getBoundingClientRect();\n      const nx = (e.clientX - rect.left) / rect.width - 0.5;\n      const ny = (e.clientY - rect.top) / rect.height - 0.5;\n      px.set(nx);\n      py.set(ny);\n      active.set(1);\n      if (glare) {\n        setGlareState({\n          x: ((e.clientX - rect.left) / rect.width) * 100,\n          y: ((e.clientY - rect.top) / rect.height) * 100,\n          show: true,\n        });\n      }\n      onPointerMove?.(e);\n    };\n\n    const handlePointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {\n      px.set(0);\n      py.set(0);\n      active.set(0);\n      if (glare) setGlareState((g) => ({ ...g, show: false }));\n      onPointerLeave?.(e);\n    };\n\n    const safeBg = sanitizeColor(background);\n    const safeBorder = sanitizeColor(borderColor);\n\n    return (\n      <div\n        ref={ref}\n        className={cn('relative', className)}\n        style={{ perspective: `${perspective}px` }}\n        onPointerMove={handlePointerMove}\n        onPointerLeave={handlePointerLeave}\n        {...props}\n      >\n        <motion.div\n          className=\"relative overflow-hidden border border-[var(--cf-border)] bg-[var(--cf-card)] text-[var(--cf-card-fg)] transition-shadow duration-300\"\n          style={\n            {\n              borderRadius: resolveRadius(shape, customRadius),\n              boxShadow: resolveShadow(shadow),\n              padding,\n              transformStyle: 'preserve-3d',\n              rotateX: reduced ? 0 : rotateX,\n              rotateY: reduced ? 0 : rotateY,\n              scale: reduced ? 1 : cardScale,\n              ...(safeBg ? { backgroundColor: safeBg } : {}),\n              ...(safeBorder ? { borderColor: safeBorder } : {}),\n              ...style,\n            } as React.CSSProperties\n          }\n        >\n          {glare && !reduced && (\n            <div\n              aria-hidden=\"true\"\n              className=\"pointer-events-none absolute inset-0 z-20 transition-opacity duration-250\"\n              style={{\n                opacity: glareState.show ? glareOpacity : 0,\n                background: `radial-gradient(circle at ${glareState.x}% ${glareState.y}%, rgba(255,255,255,0.9), rgba(255,255,255,0) 62%)`,\n                mixBlendMode: 'soft-light',\n              }}\n            />\n          )}\n          <motion.div\n            className=\"relative z-10\"\n            style={\n              reduced\n                ? undefined\n                : {\n                    x: innerX,\n                    y: innerY,\n                    transform: parallax ? `translateZ(${depth}px)` : undefined,\n                  }\n            }\n          >\n            {children}\n          </motion.div>\n        </motion.div>\n      </div>\n    );\n  },\n);\n\nTiltCard.displayName = 'TiltCard';\n"
+    }
+  ]
+}

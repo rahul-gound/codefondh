@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "type": "registry:ui",
+  "title": "Accordion",
+  "description": "Expandable content panels supporting single or multiple open items.",
+  "dependencies": [
+    "motion",
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "category": "Navigation",
+    "supports3D": false,
+    "supportedAnimations": [
+      "none",
+      "slide",
+      "fade"
+    ]
+  },
+  "files": [
+    {
+      "path": "packages/react/src/components/Accordion.tsx",
+      "target": "components/ui/accordion.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { AnimatePresence, motion } from 'motion/react';\nimport { ChevronDown, Plus } from 'lucide-react';\nimport type { ShapePreset } from '@codefondh/tokens';\nimport { cn, resolveRadius } from '../utilities/cn';\nimport { useReducedMotion } from '../hooks/useReducedMotion';\n\nexport interface AccordionItemDef {\n  value: string;\n  title: string;\n  content: React.ReactNode;\n}\n\nexport interface AccordionProps {\n  items: AccordionItemDef[];\n  type?: 'single' | 'multiple';\n  defaultValue?: string | string[];\n  shape?: ShapePreset;\n  customRadius?: number;\n  spacing?: number;\n  iconStyle?: 'chevron' | 'plus';\n  bordered?: boolean;\n  className?: string;\n}\n\nexport const Accordion: React.FC<AccordionProps> = ({\n  items,\n  type = 'single',\n  defaultValue,\n  shape = 'rounded',\n  customRadius,\n  spacing = 8,\n  iconStyle = 'chevron',\n  bordered = true,\n  className,\n}) => {\n  const autoId = React.useId();\n  const reduced = useReducedMotion();\n  const [openValues, setOpenValues] = React.useState<string[]>(() => {\n    if (!defaultValue) return items[0] ? [items[0].value] : [];\n    return Array.isArray(defaultValue) ? defaultValue : [defaultValue];\n  });\n\n  const toggle = (val: string) => {\n    setOpenValues((prev) => {\n      const exists = prev.includes(val);\n      if (type === 'single') return exists ? [] : [val];\n      return exists ? prev.filter((item) => item !== val) : [...prev, val];\n    });\n  };\n\n  return (\n    <div className={cn('flex w-full flex-col', className)} style={{ gap: spacing }}>\n      {items.map((item) => {\n        const isOpen = openValues.includes(item.value);\n        const btnId = `${autoId}-trigger-${item.value}`;\n        const panelId = `${autoId}-panel-${item.value}`;\n        return (\n          <div\n            key={item.value}\n            className={cn(\n              'overflow-hidden bg-[var(--cf-surface)] transition-colors',\n              bordered ? 'border border-[var(--cf-border)]' : 'border-b border-[var(--cf-border)] rounded-none',\n            )}\n            style={bordered ? { borderRadius: resolveRadius(shape, customRadius) } : undefined}\n          >\n            <button\n              id={btnId}\n              type=\"button\"\n              aria-expanded={isOpen}\n              aria-controls={panelId}\n              onClick={() => toggle(item.value)}\n              className=\"flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-medium text-[var(--cf-fg)] transition-colors hover:bg-[var(--cf-surface-muted)]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--cf-ring)] cursor-pointer\"\n            >\n              <span>{item.title}</span>\n              <motion.span\n                aria-hidden=\"true\"\n                animate={{ rotate: isOpen ? (iconStyle === 'plus' ? 45 : 180) : 0 }}\n                transition={{ duration: reduced ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}\n                className=\"flex h-5 w-5 shrink-0 items-center justify-center text-[var(--cf-muted-fg)]\"\n              >\n                {iconStyle === 'plus' ? <Plus className=\"h-4 w-4\" /> : <ChevronDown className=\"h-4 w-4\" />}\n              </motion.span>\n            </button>\n\n            <AnimatePresence initial={false}>\n              {isOpen && (\n                <motion.div\n                  id={panelId}\n                  role=\"region\"\n                  aria-labelledby={btnId}\n                  initial={reduced ? false : { height: 0, opacity: 0 }}\n                  animate={reduced ? undefined : { height: 'auto', opacity: 1 }}\n                  exit={reduced ? undefined : { height: 0, opacity: 0 }}\n                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}\n                  className=\"overflow-hidden\"\n                >\n                  <div className=\"px-4 pb-4 text-sm leading-relaxed text-[var(--cf-muted-fg)]\">\n                    {item.content}\n                  </div>\n                </motion.div>\n              )}\n            </AnimatePresence>\n          </div>\n        );\n      })}\n    </div>\n  );\n};\n\nAccordion.displayName = 'Accordion';\n"
+    }
+  ]
+}

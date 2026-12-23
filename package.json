@@ -1,0 +1,36 @@
+{
+  "name": "codefondh",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CodeFondh — An AI-native React component ecosystem with canonical schemas, Motion interactions, shadcn-compatible registry, and MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rahul-gound/codefondh.git"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @codefondh/website dev",
+    "build": "pnpm build:registry && pnpm --filter @codefondh/website build",
+    "build:registry": "tsx scripts/build-registry.ts",
+    "validate:registry": "tsx scripts/validate-registry.ts",
+    "validate:components": "tsx scripts/validate-components.ts",
+    "validate": "pnpm validate:components && pnpm validate:registry",
+    "typecheck": "tsc -p tsconfig.typecheck.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "mcp:stdio": "tsx packages/mcp/src/stdio.ts",
+    "mcp:http": "tsx packages/mcp/src/http.ts"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "jsdom": "^26.1.0",
+    "tsx": "^4.19.4",
+    "typescript": "5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
