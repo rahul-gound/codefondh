@@ -6,9 +6,11 @@ const ROOT = process.cwd();
 const OUT_DIR = path.resolve(ROOT, 'registry/default');
 const UI_DIR = path.resolve(OUT_DIR, 'ui');
 const EFFECTS_DIR = path.resolve(OUT_DIR, 'effects');
+const PUBLIC_R_DIR = path.resolve(ROOT, 'apps/website/public/r');
 
 fs.mkdirSync(UI_DIR, { recursive: true });
 fs.mkdirSync(EFFECTS_DIR, { recursive: true });
+fs.mkdirSync(PUBLIC_R_DIR, { recursive: true });
 
 const utilFiles = [
   { path: 'packages/react/src/utilities/cn.ts', target: 'lib/utils.ts', type: 'registry:lib' },
@@ -39,6 +41,7 @@ const utilsItem = {
   })),
 };
 fs.writeFileSync(path.resolve(UI_DIR, 'utils.json'), JSON.stringify(utilsItem, null, 2) + '\n');
+fs.writeFileSync(path.resolve(PUBLIC_R_DIR, 'utils.json'), JSON.stringify(utilsItem, null, 2) + '\n');
 registryItems.push({
   name: utilsItem.name,
   type: utilsItem.type,
@@ -64,6 +67,7 @@ const motionHooksItem = {
   })),
 };
 fs.writeFileSync(path.resolve(EFFECTS_DIR, 'motion-hooks.json'), JSON.stringify(motionHooksItem, null, 2) + '\n');
+fs.writeFileSync(path.resolve(PUBLIC_R_DIR, 'motion-hooks.json'), JSON.stringify(motionHooksItem, null, 2) + '\n');
 registryItems.push({
   name: motionHooksItem.name,
   type: motionHooksItem.type,
@@ -107,6 +111,7 @@ for (const meta of COMPONENT_METADATA) {
   };
 
   fs.writeFileSync(path.resolve(UI_DIR, `${meta.registryName}.json`), JSON.stringify(item, null, 2) + '\n');
+  fs.writeFileSync(path.resolve(PUBLIC_R_DIR, `${meta.registryName}.json`), JSON.stringify(item, null, 2) + '\n');
   registryItems.push({
     name: meta.registryName,
     type: 'registry:ui',
@@ -127,5 +132,6 @@ const rootRegistry = {
 
 fs.writeFileSync(path.resolve(ROOT, 'registry.json'), JSON.stringify(rootRegistry, null, 2) + '\n');
 fs.writeFileSync(path.resolve(OUT_DIR, 'registry.json'), JSON.stringify(rootRegistry, null, 2) + '\n');
+fs.writeFileSync(path.resolve(PUBLIC_R_DIR, 'registry.json'), JSON.stringify(rootRegistry, null, 2) + '\n');
 
 console.log(`Built CodeFondh registry: ${registryItems.length} items (20 UI components + utils + motion-hooks).`);
