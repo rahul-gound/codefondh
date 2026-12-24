@@ -1,5 +1,6 @@
 import type { AnimationPreset, MotionTrigger } from '@codefondh/tokens';
 import type { ComponentId } from '../schemas/index';
+import { MERCHANT_COMPONENT_METADATA } from './merchant';
 
 export type PropControlType = 'text' | 'textarea' | 'select' | 'boolean' | 'number' | 'color';
 
@@ -36,7 +37,15 @@ export interface ComponentMetadata {
   id: ComponentId;
   name: string;
   displayName: string;
-  category: 'Foundation' | 'Form' | 'Feedback' | 'Overlay' | 'Navigation' | 'Visual & 3D';
+  category:
+    | 'Foundation'
+    | 'Form'
+    | 'Feedback'
+    | 'Overlay'
+    | 'Navigation'
+    | 'Visual & 3D'
+    | 'Data & Analytics'
+    | 'Layout';
   version: string;
   purpose: string;
   description: string;
@@ -83,7 +92,7 @@ const iconOptions = [
   'share', 'shield', 'star', 'heart', 'bell', 'info', 'zap', 'trash', 'user',
 ].map((v) => ({ value: v, label: v }));
 
-export const COMPONENT_METADATA: ComponentMetadata[] = [
+const BASE_COMPONENT_METADATA: ComponentMetadata[] = [
   {
     id: 'button',
     name: 'Button',
@@ -1246,6 +1255,11 @@ export const COMPONENT_METADATA: ComponentMetadata[] = [
   },
 ];
 
+export const COMPONENT_METADATA: ComponentMetadata[] = [
+  ...BASE_COMPONENT_METADATA,
+  ...MERCHANT_COMPONENT_METADATA,
+];
+
 export const COMPONENT_METADATA_BY_ID: Record<ComponentId, ComponentMetadata> = Object.fromEntries(
   COMPONENT_METADATA.map((item) => [item.id, item]),
 ) as Record<ComponentId, ComponentMetadata>;
@@ -1257,5 +1271,7 @@ export const COMPONENT_CATEGORIES = [
   'Feedback',
   'Overlay',
   'Navigation',
+  'Data & Analytics',
+  'Layout',
   'Visual & 3D',
 ] as const;

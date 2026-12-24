@@ -15,6 +15,10 @@ export const ANIMATION_PRESETS = [
   'spotlight',
   'parallax',
   'morph',
+  'expand',
+  'collapse',
+  'draw',
+  'stagger',
 ] as const;
 
 export type AnimationPreset = (typeof ANIMATION_PRESETS)[number];
@@ -209,6 +213,42 @@ export const motionPresetCatalog: Record<AnimationPreset, MotionPresetMeta> = {
     defaultDuration: 0.3,
     defaultTrigger: 'state-change',
     usesSpring: true,
+    gpuOnly: true,
+  },
+  expand: {
+    id: 'expand',
+    label: 'Expand',
+    description: 'Smooth vertical reveal for panels, rows, and nested navigation groups.',
+    defaultDuration: 0.22,
+    defaultTrigger: 'state-change',
+    usesSpring: false,
+    gpuOnly: false,
+  },
+  collapse: {
+    id: 'collapse',
+    label: 'Collapse',
+    description: 'Controlled contraction for dismissible banners, filters, and drawers.',
+    defaultDuration: 0.18,
+    defaultTrigger: 'exit',
+    usesSpring: false,
+    gpuOnly: false,
+  },
+  draw: {
+    id: 'draw',
+    label: 'Draw',
+    description: 'SVG stroke path-length reveal for sparklines and progress connectors.',
+    defaultDuration: 0.55,
+    defaultTrigger: 'enter',
+    usesSpring: false,
+    gpuOnly: true,
+  },
+  stagger: {
+    id: 'stagger',
+    label: 'Stagger',
+    description: 'Subtle sequential entrance offset for short timelines and item lists.',
+    defaultDuration: 0.24,
+    defaultTrigger: 'enter',
+    usesSpring: false,
     gpuOnly: true,
   },
 };

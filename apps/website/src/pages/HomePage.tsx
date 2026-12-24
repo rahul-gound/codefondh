@@ -43,7 +43,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-12 lg:py-22">
         <div className="flex flex-col items-start gap-6 lg:col-span-6">
           <Badge variant="dot" dotColor="#2563EB" size="md">
-            20 v1 components · Canonical Zod schemas · MCP server
+            40 components · Canonical Zod schemas · MCP server
           </Badge>
 
           <h1 className="text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.042em] text-[var(--cf-fg)] sm:text-[3.5rem] lg:text-[4rem]">
@@ -205,7 +205,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </h2>
           </div>
           <Button variant="ghost" icon="arrow-right" iconPosition="right" onClick={() => onNavigate('/components')}>
-            View all 20 components
+            View all 40 components
           </Button>
         </div>
 
@@ -363,7 +363,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             Motion System
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--cf-fg)] sm:text-3xl">
-            16 reusable animation presets
+            {ANIMATION_PRESETS.length} reusable animation presets
           </h2>
         </div>
 
@@ -435,10 +435,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
             <p className="font-mono text-xs font-medium uppercase tracking-widest text-[var(--cf-accent)]">
-              v1 Catalogue
+              Component Catalogue
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--cf-fg)] sm:text-3xl">
-              20 production-ready components
+              40 production-ready components
             </h2>
           </div>
         </div>

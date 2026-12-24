@@ -33,6 +33,9 @@ export const PRESETS: PresetDefinition[] = [
       tabs: { variant: 'segmented', size: 'md' },
       dialog: { shape: 'squircle', customRadius: 22, backdropBlur: 12, entrance: 'scale' },
       toast: { shape: 'squircle', customRadius: 16, entrance: 'slide' },
+      'metric-card': { shape: 'squircle', customRadius: 20, shadow: 'soft' },
+      'empty-state': { shape: 'squircle', customRadius: 20, surface: 'elevated' },
+      'alert-banner': { shape: 'squircle', customRadius: 14 },
     },
   },
   {
@@ -67,6 +70,9 @@ export const PRESETS: PresetDefinition[] = [
       'tilt-card': { perspective: 1000, maxTilt: 12, depth: 24, glare: true, glareOpacity: 0.22 },
       tabs: { variant: 'pill', size: 'md' },
       progress: { mode: 'linear', gradient: true },
+      'metric-card': { shape: 'squircle', shadow: 'subtle', interactive: true },
+      'sparkline-chart': { trend: 'positive', gradientFill: true, showMinMax: true },
+      'filter-bar': { chipShape: 'pill', density: 'normal' },
     },
   },
   {
@@ -87,6 +93,11 @@ export const PRESETS: PresetDefinition[] = [
       accordion: { bordered: true, iconStyle: 'chevron', spacing: 4 },
       dialog: { shape: 'rounded', customRadius: 8, backdropBlur: 2, entrance: 'fade' },
       progress: { mode: 'segmented', segments: 8, gradient: false },
+      'data-table': { density: 'compact', stickyHeader: true, bordered: true, shape: 'rounded', customRadius: 6 },
+      'filter-bar': { density: 'compact', chipShape: 'rounded', customRadius: 6 },
+      pagination: { shape: 'rounded', customRadius: 6, buttonSize: 30 },
+      'metric-card': { variant: 'compact', shape: 'rounded', customRadius: 8, shadow: 'none' },
+      'alert-banner': { density: 'compact', shape: 'rounded', customRadius: 6 },
     },
   },
   {

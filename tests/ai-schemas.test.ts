@@ -8,8 +8,8 @@ import {
 } from '@codefondh/ai';
 
 describe('AI Schemas, Metadata & Presets', () => {
-  it('defines exactly 20 v1 components with valid defaults and JSON Schema', () => {
-    expect(COMPONENT_METADATA).toHaveLength(20);
+  it('defines exactly 40 components with valid defaults and JSON Schema', () => {
+    expect(COMPONENT_METADATA).toHaveLength(40);
     for (const meta of COMPONENT_METADATA) {
       const result = validateComponentConfig(meta.id, meta.defaults);
       expect(result.valid, `Invalid defaults for ${meta.id}`).toBe(true);
@@ -37,6 +37,26 @@ describe('AI Schemas, Metadata & Presets', () => {
     });
     expect(res.valid).toBe(false);
     expect(res.errors.length).toBeGreaterThan(0);
+  });
+
+  it('rejects unsupported properties on merchant components too', () => {
+    const res = validateComponentConfig('data-table', {
+      density: 'compact',
+      sqlQuery: 'SELECT * FROM users',
+    });
+    expect(res.valid).toBe(false);
+    expect(res.unsupportedProps).toContain('sqlQuery');
+  });
+
+  it('rejects invalid numeric ranges and enum values cleanly', () => {
+    const badPagination = validateComponentConfig('pagination', {
+      pageSize: 9999,
+    });
+    expect(badPagination.valid).toBe(false);
+    const badTz = validateComponentConfig('date-range-picker', {
+      timeZone: 'Mars/Olympus',
+    });
+    expect(badTz.valid).toBe(false);
   });
 
   it('validates all 7 presets across every overridden component', () => {

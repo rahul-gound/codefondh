@@ -41,6 +41,38 @@ export const iconNameSchema = z.enum([
   'alert-circle',
   'check-circle',
   'alert-triangle',
+  'bar-chart',
+  'calendar',
+  'chevron-left',
+  'chevrons-left',
+  'chevrons-right',
+  'clock',
+  'command',
+  'credit-card',
+  'file-text',
+  'filter',
+  'folder',
+  'globe',
+  'grip-vertical',
+  'home',
+  'image',
+  'inbox',
+  'layout-dashboard',
+  'map-pin',
+  'minus',
+  'package',
+  'panel-left',
+  'refresh',
+  'shopping-cart',
+  'sliders',
+  'store',
+  'tag',
+  'trending-down',
+  'trending-up',
+  'upload',
+  'users',
+  'x',
+  'x-circle',
 ]);
 
 export const componentIdSchema = z.enum([
@@ -64,6 +96,27 @@ export const componentIdSchema = z.enum([
   'toast',
   'progress',
   'skeleton',
+  // Components 21–40
+  'data-table',
+  'filter-bar',
+  'pagination',
+  'date-range-picker',
+  'command-palette',
+  'combobox',
+  'form-field',
+  'file-dropzone',
+  'media-gallery',
+  'sidebar-navigation',
+  'breadcrumbs',
+  'drawer',
+  'resizable-panels',
+  'empty-state',
+  'alert-banner',
+  'metric-card',
+  'sparkline-chart',
+  'activity-timeline',
+  'status-timeline',
+  'stepper',
 ]);
 
 export type ComponentId = z.infer<typeof componentIdSchema>;
@@ -376,6 +429,355 @@ export const configSchemas = {
       speed: z.number().min(0.6).max(4).default(1.6),
       direction: z.enum(['ltr', 'rtl']).default('ltr'),
       shimmerColor: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  // Components 21–40
+  'data-table': z
+    .object({
+      density: z.enum(['comfortable', 'normal', 'compact']).default('normal'),
+      selectable: z.boolean().default(true),
+      showColumnToggle: z.boolean().default(true),
+      resizable: z.boolean().default(false),
+      stickyHeader: z.boolean().default(true),
+      bordered: z.boolean().default(true),
+      loading: z.boolean().default(false),
+      error: z.string().max(160).default(''),
+      maxHeight: z.number().min(180).max(720).default(400),
+      cellPaddingX: z.number().min(8).max(32).default(16),
+      shape: shapeSchema.default('rounded'),
+      customRadius: z.number().min(0).max(32).default(10),
+      headerSurface: safeColorSchema.optional(),
+      selectedRowBg: safeColorSchema.optional(),
+      hoverRowBg: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  'filter-bar': z
+    .object({
+      searchPlaceholder: z.string().max(80).default('Search sample orders…'),
+      searchPlacement: z.enum(['left', 'right']).default('left'),
+      density: z.enum(['comfortable', 'normal', 'compact']).default('normal'),
+      chipShape: shapeSchema.default('pill'),
+      customRadius: z.number().min(0).max(32).default(12),
+      dropdownAlign: z.enum(['left', 'right']).default('left'),
+      showActiveCount: z.boolean().default(true),
+      showClearAll: z.boolean().default(true),
+      collapsibleAdvanced: z.boolean().default(true),
+      gap: z.number().min(4).max(20).default(8),
+      activeChipBg: safeColorSchema.optional(),
+      activeChipFg: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  pagination: z
+    .object({
+      totalItems: z.number().min(0).max(10000).default(240),
+      pageSize: z.number().min(5).max(100).default(10),
+      siblingCount: z.number().min(0).max(3).default(1),
+      variant: z.enum(['expanded', 'compact']).default('expanded'),
+      showFirstLast: z.boolean().default(true),
+      showTotal: z.boolean().default(true),
+      showPageSizeSelector: z.boolean().default(true),
+      disabled: z.boolean().default(false),
+      shape: shapeSchema.default('rounded'),
+      customRadius: z.number().min(0).max(32).default(10),
+      buttonSize: z.number().min(28).max(48).default(34),
+      gap: z.number().min(2).max(16).default(4),
+      activeColor: safeColorSchema.optional(),
+      activeForeground: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  'date-range-picker': z
+    .object({
+      label: z.string().max(80).default('Reporting period'),
+      placeholder: z.string().max(80).default('Select date range'),
+      presetLayout: z.enum(['sidebar', 'top']).default('sidebar'),
+      showComparison: z.boolean().default(true),
+      weekStartsOn: z.union([z.literal(0), z.literal(1)]).default(1),
+      locale: z.enum(['en-US', 'en-IN', 'en-GB', 'de-DE']).default('en-US'),
+      timeZone: z.enum(['UTC', 'Asia/Kolkata', 'America/New_York', 'Europe/London']).default('UTC'),
+      clearable: z.boolean().default(true),
+      disabled: z.boolean().default(false),
+      shape: shapeSchema.default('rounded'),
+      customRadius: z.number().min(0).max(32).default(10),
+      selectedColor: safeColorSchema.optional(),
+      rangeHighlight: safeColorSchema.optional(),
+      calendarSurface: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  'command-palette': z
+    .object({
+      placeholder: z.string().max(80).default('Search workspace commands…'),
+      shortcutHint: z.string().max(12).default('⌘K'),
+      width: z.number().min(360).max(760).default(540),
+      itemHeight: z.number().min(32).max(56).default(40),
+      groupSpacing: z.number().min(4).max(24).default(12),
+      shape: shapeSchema.default('squircle'),
+      customRadius: z.number().min(0).max(32).default(18),
+      activeColor: safeColorSchema.optional(),
+      surface: safeColorSchema.optional(),
+      borderColor: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  combobox: z
+    .object({
+      label: z.string().max(80).default('Product category'),
+      placeholder: z.string().max(80).default('Search categories…'),
+      multiple: z.boolean().default(false),
+      loading: z.boolean().default(false),
+      clearable: z.boolean().default(true),
+      allowCreate: z.boolean().default(true),
+      disabled: z.boolean().default(false),
+      shape: shapeSchema.default('rounded'),
+      customRadius: z.number().min(0).max(32).default(10),
+      triggerHeight: z.number().min(34).max(56).default(40),
+      optionSpacing: z.number().min(0).max(12).default(2),
+      selectedBg: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  'form-field': z
+    .object({
+      label: z.string().max(80).default('Storefront name'),
+      description: z.string().max(160).default('Shown on receipts and order confirmation pages.'),
+      error: z.string().max(160).default(''),
+      success: z.string().max(160).default(''),
+      required: z.boolean().default(true),
+      optional: z.boolean().default(false),
+      disabled: z.boolean().default(false),
+      layout: z.enum(['vertical', 'horizontal']).default('vertical'),
+      labelWidth: z.number().min(100).max(240).default(150),
+      gap: z.number().min(2).max(16).default(6),
+      maxLength: z.number().min(10).max(120).default(48),
+      hintColor: safeColorSchema.optional(),
+      errorColor: safeColorSchema.optional(),
+      successColor: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  'file-dropzone': z
+    .object({
+      label: z.string().max(100).default('Drop product images or click to browse'),
+      multiple: z.boolean().default(true),
+      maxFiles: z.number().min(1).max(20).default(5),
+      showPreviews: z.boolean().default(true),
+      disabled: z.boolean().default(false),
+      borderStyle: z.enum(['dashed', 'solid']).default('dashed'),
+      align: z.enum(['center', 'left']).default('center'),
+      minHeight: z.number().min(100).max(280).default(148),
+      shape: shapeSchema.default('squircle'),
+      customRadius: z.number().min(0).max(32).default(18),
+      surface: safeColorSchema.optional(),
+      activeColor: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  'media-gallery': z
+    .object({
+      layout: z.enum(['grid', 'list']).default('grid'),
+      columns: z.union([z.literal(2), z.literal(3), z.literal(4)]).default(3),
+      aspectRatio: z.enum(['square', '4/3', '16/9']).default('square'),
+      gap: z.number().min(4).max(28).default(12),
+      allowReorder: z.boolean().default(true),
+      loading: z.boolean().default(false),
+      shape: shapeSchema.default('rounded'),
+      customRadius: z.number().min(0).max(32).default(10),
+      selectedBorderColor: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  'sidebar-navigation': z
+    .object({
+      collapsed: z.boolean().default(false),
+      collapsible: z.boolean().default(true),
+      width: z.number().min(180).max(320).default(240),
+      collapsedWidth: z.number().min(52).max(88).default(64),
+      itemHeight: z.number().min(30).max(48).default(36),
+      itemShape: shapeSchema.default('rounded'),
+      customRadius: z.number().min(0).max(24).default(10),
+      iconSize: z.number().min(14).max(22).default(16),
+      groupSpacing: z.number().min(8).max(32).default(20),
+      activeIndicator: z.boolean().default(true),
+      activeBg: safeColorSchema.optional(),
+      surface: safeColorSchema.optional(),
+      borderColor: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  breadcrumbs: z
+    .object({
+      separator: z.enum(['chevron', 'slash', 'dot', 'arrow']).default('chevron'),
+      maxItems: z.number().min(2).max(6).default(4),
+      iconSize: z.number().min(12).max(20).default(14),
+      spacing: z.number().min(2).max(20).default(8),
+      activeColor: safeColorSchema.optional(),
+      hoverColor: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  drawer: z
+    .object({
+      triggerLabel: z.string().max(60).default('Open Order Drawer'),
+      title: z.string().max(80).default('Sample Order #1042'),
+      description: z.string().max(200).default('Illustrative order detail panel with focus trapping and Escape-to-close.'),
+      side: z.enum(['right', 'left', 'top', 'bottom']).default('right'),
+      width: z.number().min(280).max(640).default(400),
+      height: z.number().min(200).max(520).default(320),
+      overlayOpacity: z.number().min(0.1).max(0.85).default(0.45),
+      showHandle: z.boolean().default(true),
+      showCloseButton: z.boolean().default(true),
+      shape: shapeSchema.default('none'),
+      customRadius: z.number().min(0).max(32).default(16),
+      headerPadding: z.number().min(12).max(32).default(20),
+      surface: safeColorSchema.optional(),
+      borderColor: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  'resizable-panels': z
+    .object({
+      direction: z.enum(['horizontal', 'vertical']).default('horizontal'),
+      defaultSize: z.number().min(20).max(80).default(48),
+      minSize: z.number().min(10).max(45).default(20),
+      maxSize: z.number().min(55).max(90).default(80),
+      dividerWidth: z.number().min(4).max(16).default(8),
+      height: z.number().min(160).max(420).default(220),
+      handleColor: safeColorSchema.optional(),
+      activeHandleColor: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  'empty-state': z
+    .object({
+      variant: z.enum(['first-use', 'search-empty', 'compact', 'spacious']).default('first-use'),
+      icon: iconNameSchema.default('inbox'),
+      iconSize: z.number().min(16).max(44).default(24),
+      title: z.string().max(80).default('No orders yet'),
+      description: z.string().max(220).default('When orders arrive in your store, they will appear here ready for fulfilment.'),
+      align: z.enum(['center', 'left']).default('center'),
+      actionPlacement: z.enum(['row', 'stack']).default('row'),
+      contentWidth: z.number().min(220).max(560).default(380),
+      surface: z.enum(['solid', 'transparent', 'tinted', 'bordered', 'elevated']).default('solid'),
+      bordered: z.boolean().default(true),
+      shape: shapeSchema.default('squircle'),
+      customRadius: z.number().min(0).max(32).default(18),
+      animation: z.enum(['none', 'fade', 'scale']).default('fade'),
+      background: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  'alert-banner': z
+    .object({
+      variant: z.enum(['info', 'success', 'warning', 'error']).default('info'),
+      title: z.string().max(100).default('Sample payout schedule updated'),
+      description: z.string().max(240).default('Illustrative notice: settlements are processed on business days according to your configured account.'),
+      icon: iconNameSchema.default('none'),
+      hideIcon: z.boolean().default(false),
+      dismissible: z.boolean().default(true),
+      layout: z.enum(['inline', 'full-width']).default('full-width'),
+      actionPlacement: z.enum(['right', 'bottom']).default('right'),
+      density: z.enum(['comfortable', 'normal', 'compact']).default('normal'),
+      shape: shapeSchema.default('rounded'),
+      customRadius: z.number().min(0).max(32).default(10),
+      animation: z.enum(['none', 'fade', 'slide']).default('fade'),
+      background: safeColorSchema.optional(),
+      borderColor: safeColorSchema.optional(),
+      iconColor: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  'metric-card': z
+    .object({
+      label: z.string().max(80).default('Sample gross sales'),
+      value: z.string().max(40).default('$24,860'),
+      description: z.string().max(140).default('Demo figure for preview only'),
+      comparison: z.string().max(80).default('vs. prior period'),
+      trend: z.enum(['up', 'down', 'neutral']).default('up'),
+      trendValue: z.string().max(20).default('+12.4%'),
+      icon: iconNameSchema.default('credit-card'),
+      variant: z.enum(['default', 'compact', 'expanded']).default('default'),
+      orientation: z.enum(['vertical', 'horizontal']).default('vertical'),
+      align: z.enum(['left', 'center']).default('left'),
+      loading: z.boolean().default(false),
+      error: z.string().max(140).default(''),
+      interactive: z.boolean().default(false),
+      bordered: z.boolean().default(true),
+      shape: shapeSchema.default('squircle'),
+      customRadius: z.number().min(0).max(32).default(18),
+      shadow: shadowSchema.default('subtle'),
+      padding: z.number().min(12).max(36).default(20),
+      background: safeColorSchema.optional(),
+      borderColor: safeColorSchema.optional(),
+      valueColor: safeColorSchema.optional(),
+      positiveColor: safeColorSchema.optional(),
+      negativeColor: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  'sparkline-chart': z
+    .object({
+      width: z.number().min(120).max(480).default(260),
+      height: z.number().min(32).max(160).default(64),
+      strokeWidth: z.number().min(1).max(5).default(2),
+      curve: z.enum(['linear', 'smooth']).default('smooth'),
+      showArea: z.boolean().default(true),
+      showPoints: z.boolean().default(false),
+      showMinMax: z.boolean().default(true),
+      showGrid: z.boolean().default(false),
+      gradientFill: z.boolean().default(false),
+      trend: z.enum(['neutral', 'positive', 'negative']).default('positive'),
+      loading: z.boolean().default(false),
+      animate: z.boolean().default(true),
+      strokeColor: safeColorSchema.optional(),
+      fillColor: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  'activity-timeline': z
+    .object({
+      groupByDate: z.boolean().default(true),
+      showConnector: z.boolean().default(true),
+      markerShape: z.enum(['circle', 'rounded', 'square']).default('circle'),
+      markerSize: z.number().min(20).max(40).default(28),
+      spacing: z.number().min(8).max(32).default(16),
+      surface: z.enum(['none', 'subtle', 'bordered']).default('none'),
+      loading: z.boolean().default(false),
+      lineColor: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  'status-timeline': z
+    .object({
+      orientation: z.enum(['horizontal', 'vertical']).default('vertical'),
+      labelPosition: z.enum(['bottom', 'right']).default('bottom'),
+      markerSize: z.number().min(20).max(40).default(28),
+      markerShape: z.enum(['circle', 'rounded', 'square']).default('circle'),
+      connectorThickness: z.number().min(1).max(6).default(2),
+      spacing: z.number().min(10).max(36).default(20),
+      animate: z.boolean().default(true),
+      completedColor: safeColorSchema.optional(),
+      currentColor: safeColorSchema.optional(),
+      upcomingColor: safeColorSchema.optional(),
+      failedColor: safeColorSchema.optional(),
+    })
+    .strict(),
+
+  stepper: z
+    .object({
+      orientation: z.enum(['horizontal', 'vertical']).default('horizontal'),
+      markerShape: z.enum(['circle', 'rounded', 'square']).default('circle'),
+      markerSize: z.number().min(22).max(40).default(28),
+      connectorThickness: z.number().min(1).max(6).default(2),
+      spacing: z.number().min(8).max(32).default(16),
+      showProgressBar: z.boolean().default(true),
+      showNavigation: z.boolean().default(true),
+      allowStepClick: z.boolean().default(true),
+      completedColor: safeColorSchema.optional(),
+      activeColor: safeColorSchema.optional(),
     })
     .strict(),
 } as const;

@@ -29,6 +29,7 @@ import {
 } from '@codefondh/react';
 import type { ComponentId } from '@codefondh/ai';
 import type { ShadowPreset, ShapePreset } from '@codefondh/tokens';
+import { merchantRenderMap } from './merchant-map';
 
 const SAMPLE_SELECT_OPTIONS = [
   { value: 'apple-premium', label: 'Apple Premium', description: 'Quiet borders and squircle radii' },
@@ -487,4 +488,6 @@ export const componentRenderMap: Record<ComponentId, ComponentRendererFn> = {
       />
     </div>
   ),
+
+  ...merchantRenderMap,
 };

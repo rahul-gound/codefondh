@@ -134,4 +134,4 @@ fs.writeFileSync(path.resolve(ROOT, 'registry.json'), JSON.stringify(rootRegistr
 fs.writeFileSync(path.resolve(OUT_DIR, 'registry.json'), JSON.stringify(rootRegistry, null, 2) + '\n');
 fs.writeFileSync(path.resolve(PUBLIC_R_DIR, 'registry.json'), JSON.stringify(rootRegistry, null, 2) + '\n');
 
-console.log(`Built CodeFondh registry: ${registryItems.length} items (20 UI components + utils + motion-hooks).`);
+console.log(`Built CodeFondh registry: ${registryItems.length} items (${COMPONENT_METADATA.length} UI components + utils + motion-hooks).`);

@@ -22,10 +22,10 @@ export function createCodeFondhMcpServer(): McpServer {
     'search_components',
     {
       title: 'Search CodeFondh Components',
-      description: 'Search the CodeFondh v1 component catalogue by keyword, category, animation preset, or 3D support.',
+      description: 'Search the CodeFondh component catalogue (40 components) by keyword, category, animation preset, or 3D support.',
       inputSchema: {
         query: z.string().optional().describe('Search keyword matching name, purpose, style, or effect.'),
-        category: z.string().optional().describe('Category filter: Foundation, Form, Feedback, Overlay, Navigation, or Visual & 3D.'),
+        category: z.string().optional().describe('Category filter: Foundation, Form, Feedback, Overlay, Navigation, Data & Analytics, Layout, or Visual & 3D.'),
         animation: z.string().optional().describe('Animation preset filter (e.g. magnetic, spring, tilt, shimmer).'),
         supports3D: z.boolean().optional().describe('Filter to components with CSS 3D support.'),
       },
@@ -151,7 +151,7 @@ export function createCodeFondhMcpServer(): McpServer {
     'codefondh://catalogue',
     {
       title: 'CodeFondh Component Catalogue',
-      description: 'Summary list of all 20 v1 CodeFondh components.',
+      description: 'Summary list of all 40 CodeFondh components.',
       mimeType: 'application/json',
     },
     async () => ({

@@ -24,3 +24,25 @@ export * from './components/Accordion';
 export * from './components/Toast';
 export * from './components/Progress';
 export * from './components/Skeleton';
+
+// Components 21–40 (Merchant & SaaS Workflows)
+export * from './components/DataTable';
+export * from './components/FilterBar';
+export * from './components/Pagination';
+export * from './components/DateRangePicker';
+export * from './components/CommandPalette';
+export * from './components/Combobox';
+export * from './components/FormField';
+export * from './components/FileDropzone';
+export * from './components/MediaGallery';
+export * from './components/SidebarNavigation';
+export * from './components/Breadcrumbs';
+export * from './components/Drawer';
+export * from './components/ResizablePanels';
+export * from './components/EmptyState';
+export * from './components/AlertBanner';
+export * from './components/MetricCard';
+export * from './components/SparklineChart';
+export * from './components/ActivityTimeline';
+export * from './components/StatusTimeline';
+export * from './components/Stepper';

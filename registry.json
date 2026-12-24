@@ -483,6 +483,439 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "DataTable",
+      "description": "Reusable business data table with sorting, selection, column visibility, resizing, sticky headers, and expandable rows.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/DataTable.tsx",
+          "target": "components/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "filter-bar",
+      "type": "registry:ui",
+      "title": "FilterBar",
+      "description": "Composable dashboard filter toolbar with search, multi-select filter dropdowns, active chips, and collapsible advanced filters.",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/FilterBar.tsx",
+          "target": "components/ui/filter-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Keyboard-accessible pagination with ellipsis ranges, first/last jumps, page size selector, and compact mobile mode.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/Pagination.tsx",
+          "target": "components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-range-picker",
+      "type": "registry:ui",
+      "title": "DateRangePicker",
+      "description": "Timezone-explicit date range picker with presets, comparison toggle, min/max bounds, and locale-aware formatting.",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/DateRangePicker.tsx",
+          "target": "components/ui/date-range-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "CommandPalette",
+      "description": "Keyboard-first command and navigation dialog with grouped actions, match highlighting, recent commands, and shortcut hints.",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/CommandPalette.tsx",
+          "target": "components/ui/command-palette.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable combobox with grouped options, async search hook, multi-select chips, clear button, and opt-in option creation.",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/Combobox.tsx",
+          "target": "components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "title": "FormField",
+      "description": "Composition and accessibility wrapper standardising labels, hints, validation states, and character counts around form controls.",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/FormField.tsx",
+          "target": "components/ui/form-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-dropzone",
+      "type": "registry:ui",
+      "title": "FileDropzone",
+      "description": "Drag-and-drop file selector with validation, local previews, and explicit upload adapter support.",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/FileDropzone.tsx",
+          "target": "components/ui/file-dropzone.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "media-gallery",
+      "type": "registry:ui",
+      "title": "MediaGallery",
+      "description": "Manage and preview media asset collections with grid/list modes, primary image selection, multi-select, and accessible reordering.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/MediaGallery.tsx",
+          "target": "components/ui/media-gallery.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-navigation",
+      "type": "registry:ui",
+      "title": "SidebarNavigation",
+      "description": "Generic collapsible application navigation sidebar with groups, icons, badges, expandable submenus, and header/footer slots.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/SidebarNavigation.tsx",
+          "target": "components/ui/sidebar-navigation.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "description": "Hierarchical navigation trail with custom separators, optional icons, current-page indication, and overflow menu compression.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/Breadcrumbs.tsx",
+          "target": "components/ui/breadcrumbs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Direction-aware slide-out panel built on Radix Dialog with focus trapping, Escape dismissal, and optional close confirmation.",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/Drawer.tsx",
+          "target": "components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable-panels",
+      "type": "registry:ui",
+      "title": "ResizablePanels",
+      "description": "Split-layout container with pointer- and keyboard-adjustable divider handle and accessible separator semantics.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/ResizablePanels.tsx",
+          "target": "components/ui/resizable-panels.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "EmptyState",
+      "description": "Clear guidance container for zero-data, first-use, and empty search results with immediate action access.",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/EmptyState.tsx",
+          "target": "components/ui/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-banner",
+      "type": "registry:ui",
+      "title": "AlertBanner",
+      "description": "Persistent contextual banner for info, success, warning, and error messages inside pages or sections.",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/AlertBanner.tsx",
+          "target": "components/ui/alert-banner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "metric-card",
+      "type": "registry:ui",
+      "title": "MetricCard",
+      "description": "Business KPI statistic card with label, tabular value, comparison text, trend badge, loading, and error states.",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/MetricCard.tsx",
+          "target": "components/ui/metric-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sparkline-chart",
+      "type": "registry:ui",
+      "title": "SparklineChart",
+      "description": "Lightweight inline SVG sparkline with area fill, min/max markers, hover tooltip, and accessible text summary.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/SparklineChart.tsx",
+          "target": "components/ui/sparkline-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "activity-timeline",
+      "type": "registry:ui",
+      "title": "ActivityTimeline",
+      "description": "Chronological activity and audit feed with optional date grouping, metadata tags, and expandable details.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/ActivityTimeline.tsx",
+          "target": "components/ui/activity-timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-timeline",
+      "type": "registry:ui",
+      "title": "StatusTimeline",
+      "description": "Process progression timeline displaying completed, current, upcoming, failed, and skipped stages accurately.",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/StatusTimeline.tsx",
+          "target": "components/ui/status-timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Guided multi-step workflow controller with progress bar, optional steps, error states, and validation hooks.",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/components/Stepper.tsx",
+          "target": "components/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

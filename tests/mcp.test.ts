@@ -13,11 +13,15 @@ import { decodePreviewConfig } from '@codefondh/renderer';
 describe('CodeFondh MCP Tool Handlers (7 tools)', () => {
   it('1. search_components filters by keyword, category, and 3D support', () => {
     const all = searchComponentsHandler({});
-    expect(all.total).toBe(20);
+    expect(all.total).toBe(40);
     const threeD = searchComponentsHandler({ supports3D: true });
     expect(threeD.results.map((r) => r.id)).toContain('tilt-card');
     const mag = searchComponentsHandler({ animation: 'magnetic' });
     expect(mag.results.map((r) => r.id)).toContain('button');
+    const dataCat = searchComponentsHandler({ category: 'Data & Analytics' });
+    expect(dataCat.results.map((r) => r.id)).toContain('data-table');
+    expect(dataCat.results.map((r) => r.id)).toContain('metric-card');
+    expect(dataCat.results.map((r) => r.id)).toContain('sparkline-chart');
   });
 
   it('2. get_component returns full schema & rejects unknown IDs', () => {
@@ -65,6 +69,10 @@ describe('CodeFondh MCP Tool Handlers (7 tools)', () => {
     expect(res.error).toBe(false);
     expect(res.sourcePath).toBe('packages/react/src/components/Button.tsx');
     expect(res.sourceExists).toBe(true);
+    const dt = getComponentSourceHandler({ componentId: 'data-table' });
+    expect(dt.error).toBe(false);
+    expect(dt.sourcePath).toBe('packages/react/src/components/DataTable.tsx');
+    expect(dt.sourceExists).toBe(true);
   });
 
   it('6. get_component_examples returns valid examples', () => {

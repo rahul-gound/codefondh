@@ -103,8 +103,9 @@ export const StudioPage: React.FC<StudioPageProps> = ({
   };
 
   const updateProp = (key: string, value: unknown) => {
+    const ctrl = meta.controls.find((c) => c.key === key);
     const next = { ...currentConfig };
-    if (value === '' && ['background', 'foreground', 'borderColor', 'focusColor', 'dotColor', 'accentColor', 'trackColor', 'thumbColor', 'indicatorColor', 'color', 'shimmerColor'].includes(key)) {
+    if (value === '' && ctrl?.type === 'color') {
       delete next[key];
     } else {
       next[key] = value;
@@ -180,7 +181,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search 20 components…"
+              placeholder="Search 40 components…"
               className="w-full bg-transparent text-xs text-[var(--cf-fg)] placeholder:text-[var(--cf-muted-fg)] focus:outline-none"
             />
           </div>
@@ -353,7 +354,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({
           <div
             data-theme={previewTheme}
             className={cn(
-              'relative flex min-h-[320px] items-center justify-center rounded-2xl border border-[var(--cf-border-strong)] p-8 text-[var(--cf-fg)] transition-all duration-300',
+              'relative flex min-h-[340px] items-center justify-center rounded-2xl border border-[var(--cf-border-strong)] p-5 sm:p-8 text-[var(--cf-fg)] transition-all duration-300',
               previewTheme === 'dark' ? 'dark bg-[#09090B]' : 'bg-[#FAFAFA]',
               previewBg === 'dot' && 'cf-dot-grid',
               previewBg === 'grid' && 'cf-subtle-grid',
@@ -485,7 +486,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({
                           const v = e.target.value;
                           updateProp(
                             ctrl.key,
-                            ctrl.key === 'fontWeight' ? Number(v) : v,
+                            ['fontWeight', 'columns', 'weekStartsOn'].includes(ctrl.key) ? Number(v) : v,
                           );
                         }}
                         className="h-8 rounded-lg border border-[var(--cf-border)] bg-[var(--cf-bg)] px-2 text-xs text-[var(--cf-fg)] focus:outline-none focus:ring-2 focus:ring-[var(--cf-ring)] cursor-pointer"

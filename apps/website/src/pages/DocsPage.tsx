@@ -35,8 +35,8 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onNavigate }) => {
           <h2 className="text-lg font-semibold text-[var(--cf-fg)]">Monorepo Packages</h2>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {[
-              ['@codefondh/tokens', 'Color, spacing, typography, radius, shadow, and 16 motion presets + CSS variables.'],
-              ['@codefondh/react', 'All 20 canonical React components, hooks, icon allowlist, and color sanitizer.'],
+              ['@codefondh/tokens', 'Color, spacing, typography, radius, shadow, and 20 motion presets + CSS variables.'],
+              ['@codefondh/react', 'All 40 canonical React components, hooks, icon allowlist, and color sanitizer.'],
               ['@codefondh/ai', 'Zod runtime schemas, JSON Schema generation, metadata, 7 presets, and JSX codegen.'],
               ['@codefondh/renderer', 'Safe component map and URL payload encoder/decoder for /preview.'],
               ['@codefondh/mcp', 'Official MCP SDK server exposing 7 validated tools over stdio and Streamable HTTP.'],
@@ -70,7 +70,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onNavigate }) => {
           <pre className="mt-3 overflow-auto rounded-xl border border-[var(--cf-border)] bg-[var(--cf-surface)] p-4 font-mono text-xs leading-relaxed text-[var(--cf-fg)]">
 {`pnpm install
 pnpm build:registry    # Generate registry.json + registry/default/ui/*.json
-pnpm validate          # Validate all 20 components, controls, presets & registry
+pnpm validate          # Validate all 40 components, controls, presets & registry
 pnpm typecheck         # Full workspace TypeScript verification
 pnpm test              # Vitest suite (components, schemas, MCP, renderer, registry)
 pnpm dev               # Start CodeFondh website & studio on localhost:5173

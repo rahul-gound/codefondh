@@ -22,12 +22,21 @@
   --cf-accent: #2563EB;
   --cf-accent-fg: #FFFFFF;
   --cf-accent-soft: #EFF6FF;
+  --cf-hover: rgba(9, 9, 11, 0.04);
+  --cf-active: rgba(9, 9, 11, 0.08);
+  --cf-selected: rgba(37, 99, 235, 0.08);
+  --cf-info: #0284C7;
+  --cf-info-fg: #FFFFFF;
+  --cf-info-soft: #F0F9FF;
   --cf-destructive: #E11D48;
   --cf-destructive-fg: #FFFFFF;
+  --cf-destructive-soft: #FFF1F2;
   --cf-success: #059669;
   --cf-success-fg: #FFFFFF;
+  --cf-success-soft: #ECFDF5;
   --cf-warning: #D97706;
   --cf-warning-fg: #FFFFFF;
+  --cf-warning-soft: #FFFBEB;
 
   --cf-border: rgba(9, 9, 11, 0.09);
   --cf-border-strong: rgba(9, 9, 11, 0.16);
@@ -80,12 +89,21 @@
   --cf-accent: #3B82F6;
   --cf-accent-fg: #FFFFFF;
   --cf-accent-soft: rgba(59, 130, 246, 0.14);
+  --cf-hover: rgba(255, 255, 255, 0.05);
+  --cf-active: rgba(255, 255, 255, 0.09);
+  --cf-selected: rgba(59, 130, 246, 0.16);
+  --cf-info: #38BDF8;
+  --cf-info-fg: #09090B;
+  --cf-info-soft: rgba(56, 189, 248, 0.14);
   --cf-destructive: #F43F5E;
   --cf-destructive-fg: #FFFFFF;
+  --cf-destructive-soft: rgba(244, 63, 94, 0.14);
   --cf-success: #10B981;
   --cf-success-fg: #09090B;
+  --cf-success-soft: rgba(16, 185, 129, 0.14);
   --cf-warning: #F59E0B;
   --cf-warning-fg: #09090B;
+  --cf-warning-soft: rgba(245, 158, 11, 0.14);
 
   --cf-border: rgba(255, 255, 255, 0.09);
   --cf-border-strong: rgba(255, 255, 255, 0.16);

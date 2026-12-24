@@ -61,6 +61,46 @@ export function generateJsx(componentId: ComponentId, config: Record<string, unk
       return `<Toast title=${JSON.stringify(config.title ?? 'Notification')} description=${JSON.stringify(config.description ?? '')}${attrStr} />`;
     case 'progress':
       return `<Progress label=${JSON.stringify(config.label ?? 'Progress')}${attrStr} />`;
+    case 'data-table':
+      return `<DataTable columns={columns} data={sampleRows}${attrStr} />`;
+    case 'filter-bar':
+      return `<FilterBar filters={filters} values={values} onValuesChange={setValues}${attrStr} />`;
+    case 'pagination':
+      return `<Pagination${attrStr} />`;
+    case 'date-range-picker':
+      return `<DateRangePicker label=${JSON.stringify(config.label ?? 'Reporting period')}${attrStr} />`;
+    case 'command-palette':
+      return `<CommandPalette items={commands}${attrStr} />`;
+    case 'combobox':
+      return `<Combobox label=${JSON.stringify(config.label ?? 'Category')} options={options}${attrStr} />`;
+    case 'form-field':
+      return `<FormField label=${JSON.stringify(config.label ?? 'Field')}${attrStr}>\n  <Input placeholder="Enter value…" />\n</FormField>`;
+    case 'file-dropzone':
+      return `<FileDropzone label=${JSON.stringify(config.label ?? 'Drop files here')}${attrStr} />`;
+    case 'media-gallery':
+      return `<MediaGallery items={sampleMedia}${attrStr} />`;
+    case 'sidebar-navigation':
+      return `<SidebarNavigation groups={navGroups} activeId="orders"${attrStr} />`;
+    case 'breadcrumbs':
+      return `<Breadcrumbs items={breadcrumbItems}${attrStr} />`;
+    case 'drawer':
+      return `<Drawer trigger={<Button>${String(config.triggerLabel ?? 'Open Drawer')}</Button>} title=${JSON.stringify(config.title ?? 'Details')}${attrStr}>\n  {/* Drawer body */}\n</Drawer>`;
+    case 'resizable-panels':
+      return `<ResizablePanels first={<PanelA />} second={<PanelB />}${attrStr} />`;
+    case 'empty-state':
+      return `<EmptyState title=${JSON.stringify(config.title ?? 'No items yet')} description=${JSON.stringify(config.description ?? '')}${attrStr} />`;
+    case 'alert-banner':
+      return `<AlertBanner title=${JSON.stringify(config.title ?? 'Notice')} description=${JSON.stringify(config.description ?? '')}${attrStr} />`;
+    case 'metric-card':
+      return `<MetricCard label=${JSON.stringify(config.label ?? 'Metric')} value=${JSON.stringify(config.value ?? '0')}${attrStr} />`;
+    case 'sparkline-chart':
+      return `<SparklineChart data={sampleSeries}${attrStr} />`;
+    case 'activity-timeline':
+      return `<ActivityTimeline items={sampleEvents}${attrStr} />`;
+    case 'status-timeline':
+      return `<StatusTimeline steps={sampleSteps}${attrStr} />`;
+    case 'stepper':
+      return `<Stepper steps={setupSteps}${attrStr} />`;
     default:
       return `<${compName}${attrStr} />`;
   }

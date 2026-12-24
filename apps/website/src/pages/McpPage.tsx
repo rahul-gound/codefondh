@@ -11,7 +11,7 @@ const TOOLS = [
   {
     name: 'search_components',
     input: '{ query?, category?, animation?, supports3D? }',
-    desc: 'Search the 20 v1 components by name, keyword, category, motion preset, or 3D support.',
+    desc: 'Search the 40 CodeFondh components by name, keyword, category, motion preset, or 3D support.',
   },
   {
     name: 'get_component',

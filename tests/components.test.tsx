@@ -78,7 +78,7 @@ describe('CodeFondh React Components', () => {
     expect(screen.getByText('Hello 3D')).toBeInTheDocument();
   });
 
-  it('renders all 20 components safely via RenderNode', () => {
+  it('renders all 40 components safely via RenderNode', () => {
     for (const meta of COMPONENT_METADATA) {
       const { unmount } = render(
         <RenderNode componentId={meta.id} config={meta.defaults} />,

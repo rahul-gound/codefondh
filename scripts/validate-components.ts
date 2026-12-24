@@ -11,8 +11,8 @@ import {
 const ROOT = process.cwd();
 const errors: string[] = [];
 
-if (COMPONENT_METADATA.length !== 20) {
-  errors.push(`Expected exactly 20 v1 components, found ${COMPONENT_METADATA.length}.`);
+if (COMPONENT_METADATA.length !== 40) {
+  errors.push(`Expected exactly 40 components (20 foundation + 20 merchant/SaaS), found ${COMPONENT_METADATA.length}.`);
 }
 
 for (const meta of COMPONENT_METADATA) {
@@ -68,4 +68,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`Validated all 20 components, controls, JSON Schemas, and ${PRESETS.length} presets.`);
+console.log(`Validated all ${COMPONENT_METADATA.length} components, controls, JSON Schemas, and ${PRESETS.length} presets.`);
