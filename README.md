@@ -2,7 +2,7 @@
 
 An AI-native React component ecosystem combining polished, accessible UI components, Motion-powered micro-interactions, CSS 3D depth, canonical Zod schemas, a shadcn-compatible registry, an interactive Component Studio, and a real MCP server.
 
-## Monorepo Layout
+## Monorepo Layoutssssssss
 
 - `apps/website` — Public landing page (`/`), interactive Component Studio (`/components`, `/components/:id`), safe preview route (`/preview`), docs (`/docs`), and MCP guide (`/mcp`).
 - `packages/tokens` — Runtime CSS variables and TypeScript design tokens (colors, spacing, typography, radius, shadows, and 20 animation presets).
