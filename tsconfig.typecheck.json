@@ -13,6 +13,7 @@
   "include": [
     "packages/*/src/**/*",
     "apps/website/src/**/*",
+    "functions/**/*",
     "scripts/**/*",
     "tests/**/*"
   ],

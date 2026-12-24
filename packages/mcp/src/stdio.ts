@@ -1,8 +1,11 @@
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { createCodeFondhMcpServer } from './server';
+import { loadNodeComponentSource } from './tools/handlers';
 
 async function main() {
-  const server = createCodeFondhMcpServer();
+  const server = createCodeFondhMcpServer({
+    loadComponentSource: loadNodeComponentSource,
+  });
   const transport = new StdioServerTransport();
   await server.connect(transport);
 }

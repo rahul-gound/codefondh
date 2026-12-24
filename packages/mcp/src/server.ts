@@ -1,18 +1,24 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { COMPONENT_METADATA, DESIGN_GUIDELINES } from '@codefondh/ai';
+import {
+  COMPONENT_METADATA,
+  COMPONENT_METADATA_BY_ID,
+  DESIGN_GUIDELINES,
+  componentIdSchema,
+} from '@codefondh/ai';
 import {
   MCP_VERSION,
+  buildComponentSourceResponse,
   configureComponentHandler,
   getComponentExamplesHandler,
   getComponentHandler,
-  getComponentSourceHandler,
   getDesignGuidelinesHandler,
   previewComponentConfigHandler,
   searchComponentsHandler,
-} from './tools/handlers';
+  type McpServerOptions,
+} from './tools/core';
 
-export function createCodeFondhMcpServer(): McpServer {
+export function createCodeFondhMcpServer(options: McpServerOptions = {}): McpServer {
   const server = new McpServer({
     name: 'codefondh',
     version: MCP_VERSION,
@@ -86,7 +92,7 @@ export function createCodeFondhMcpServer(): McpServer {
       },
     },
     async (args) => {
-      const result = previewComponentConfigHandler(args);
+      const result = previewComponentConfigHandler(args, options.siteUrl);
       return {
         isError: !result.valid,
         content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],
@@ -104,7 +110,27 @@ export function createCodeFondhMcpServer(): McpServer {
       },
     },
     async (args) => {
-      const result = getComponentSourceHandler(args);
+      const parsedId = componentIdSchema.safeParse(args.componentId);
+      if (!parsedId.success) {
+        const result = {
+          error: true,
+          version: MCP_VERSION,
+          message: `Unknown component ID "${args.componentId}".`,
+        };
+        return {
+          isError: true,
+          content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],
+        };
+      }
+      const meta = COMPONENT_METADATA_BY_ID[parsedId.data];
+      const source = options.loadComponentSource
+        ? await options.loadComponentSource({
+            id: parsedId.data,
+            registryName: meta.registryName,
+            sourcePath: meta.sourcePath,
+          })
+        : { sourceExists: false, registryItem: null };
+      const result = buildComponentSourceResponse(parsedId.data, source);
       return {
         isError: result.error,
         content: [{ type: 'text', text: JSON.stringify(result, null, 2) }],

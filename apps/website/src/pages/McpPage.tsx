@@ -118,7 +118,12 @@ export const McpPage: React.FC<McpPageProps> = ({ onNavigate }) => {
       <section className="mt-10">
         <h2 className="text-lg font-semibold text-[var(--cf-fg)]">Remote Stateless Streamable HTTP</h2>
         <pre className="mt-3 overflow-auto rounded-xl border border-[var(--cf-border)] bg-[var(--cf-surface)] p-4 font-mono text-xs leading-relaxed text-[var(--cf-fg)]">
-{`PORT=3333 CODEFONDH_SITE_URL=http://localhost:5173 pnpm mcp:http
+{`# Cloudflare Pages Functions (production)
+# Health check: GET  /api/health
+# MCP endpoint: POST /api/mcp
+
+# Local Node server
+PORT=3333 CODEFONDH_SITE_URL=http://localhost:5173 pnpm mcp:http
 # Health check: GET  http://localhost:3333/health
 # MCP endpoint: POST http://localhost:3333/mcp`}
         </pre>

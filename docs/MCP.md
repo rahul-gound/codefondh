@@ -23,9 +23,22 @@ Built with the official `@modelcontextprotocol/sdk` (`1.32.x`).
 # Local stdio transport
 pnpm mcp:stdio
 
-# Stateless Streamable HTTP transport
+# Stateless Streamable HTTP transport (local Node)
 PORT=3333 CODEFONDH_SITE_URL=http://localhost:5173 pnpm mcp:http
+
+# Cloudflare Pages + Pages Functions (production)
+pnpm build
+npx wrangler pages dev      # local preview with /api/mcp & /api/health
+npx wrangler pages deploy   # deploy static site + Pages Functions
 ```
+
+### Cloudflare Pages Routes
+
+- `/mcp` — Human-readable MCP documentation page (React SPA).
+- `/api/mcp` — Live stateless Streamable HTTP MCP endpoint (`functions/api/mcp.ts`).
+- `/api/health` — Health check endpoint (`functions/api/health.ts`).
+- `/r/*.json` — Static registry JSON served with CORS headers and read via `env.ASSETS.fetch` inside the Pages Function.
+- Optional env var: `CODEFONDH_SITE_URL` (defaults automatically to the incoming request origin).
 
 ## Security Notes
 

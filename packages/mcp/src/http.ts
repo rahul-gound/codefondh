@@ -1,6 +1,7 @@
 import http from 'node:http';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { createCodeFondhMcpServer } from './server';
+import { loadNodeComponentSource } from './tools/handlers';
 
 const PORT = Number(process.env.PORT || 3333);
 const RATE_WINDOW_MS = 60_000;
@@ -58,7 +59,9 @@ const server = http.createServer(async (req, res) => {
       body: ['GET', 'HEAD'].includes(req.method || '') ? undefined : bodyText,
     });
 
-    const mcp = createCodeFondhMcpServer();
+    const mcp = createCodeFondhMcpServer({
+      loadComponentSource: loadNodeComponentSource,
+    });
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
     });
